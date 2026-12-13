@@ -1,0 +1,128 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_ser.150: option a - Stefan Lazarevic made Belgrade the Serbian capital in 1403.
+# flavor_ser.70: option a - Skopje was Dusan's imperial capital (crowned there in 1346).
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_ser.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_ser
+
+flavor_ser.150 = { #The Recapture of Belgrade
+	type = country_event
+	title = flavor_ser.150.title
+	desc = flavor_ser.150.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = SER
+		from = 1340.1.1
+		to = 1836.1.1
+		monthly_chance = 10
+	}
+
+	immediate = {
+		location:belgrad = {
+			save_scope_as = target_location
+		}
+	}
+
+	trigger = {
+		owns = location:belgrad
+		location:belgrad = {
+			is_capital = no
+			controller = ROOT
+			is_core_of = ROOT
+		}
+	}
+
+	option = {
+		name = flavor_ser.150.a
+		historical_option = yes
+		set_capital = location:belgrad
+		location:belgrad = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+	}
+
+	option = {
+		name = flavor_ser.150.b
+		capital = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+	}
+}
+
+flavor_ser.70 = { #A Capital Befitting an Empire
+	type = country_event
+	title = flavor_ser.70.title
+	desc = flavor_ser.70.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SER
+		from = 1375.1.1
+		to = 1453.6.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		country_rank = country_rank:rank_empire
+		location:skopje = {
+			is_capital = no
+			owner = ROOT
+		}
+	}
+
+	option = {
+		name = flavor_ser.70.a
+		historical_option = yes
+
+		set_capital = location:skopje
+		if = {
+			limit = {
+				location:skopje = {
+					NOT = { is_core_of = ROOT }
+				}
+			}
+			location:skopje = { add_core = ROOT }
+		}
+	}
+
+	option = {
+		name = flavor_ser.70.b
+
+		trigger = {
+			location:constantinople = {
+				owner = ROOT
+				is_capital = no
+			}
+		}
+
+		set_capital = location:constantinople
+		if = {
+			limit = {
+				location:constantinople = {
+					NOT = { is_core_of = ROOT }
+				}
+			}
+			location:constantinople = { add_core = ROOT }
+		}
+	}
+
+	option = {
+		name = flavor_ser.70.c
+
+		add_stability = stability_weak_bonus
+	}
+}

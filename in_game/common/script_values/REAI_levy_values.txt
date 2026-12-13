@@ -1,0 +1,62 @@
+﻿# REAI: the levy step of the age, read by the auto modifiers of
+# in_game/common/auto_modifiers/REAI_auto_modifiers.txt (scales_with reads a
+# script value: vanilla's byz_greek_culture reads byz_romance_traders_count,
+# auto_modifiers/byzantium.txt:500; current_age: triggers.log:3435).
+# Mild and Strong: one step an age from the Age of Discovery, three steps to
+# Absolutism, none in the Age of Revolutions (conscription is a levy).
+# MEASURED 2026-09-26 (rule Mild, a 1450 save): -15% in the levy tooltip.
+reai_levy_age_step = {
+	value = 0
+	if = {
+		limit = { current_age = age_3_discovery }
+		add = 1
+	}
+	else_if = {
+		limit = { current_age = age_4_reformation }
+		add = 2
+	}
+	else_if = {
+		limit = {
+			OR = {
+				current_age = age_5_absolutism
+				current_age = age_6_revolutions
+			}
+		}
+		add = 3
+	}
+}
+
+# Historical: the curve of the standing army, in per cent (the modifier is
+# -0.01 a point). Renaissance -10: the feudal host is still the army's core,
+# with mercenary companies beside it (the Hundred Years' War, the
+# condottieri). Discovery -25: permanent companies (France, 1445), the Swiss
+# and the landsknechts, the tercio. Reformation -40: standing regiments,
+# militias kept (the trained bands). Absolutism -60: the absolutist army
+# (France's 400,000, the Prussian cantons, the Swedish allotment).
+# Revolutions -45: the levee en masse and conscription bring the mass levy
+# back. The author's reading of the history, 2026-09-26. MEASURED the same
+# night: Cairo's levy tooltip at 1342 (Renaissance) reads 'Levies of the
+# Age -10.00%', and Chagatai (horde_unity) shows no line.
+reai_levy_age_historical = {
+	value = 0
+	if = {
+		limit = { current_age = age_2_renaissance }
+		add = 10
+	}
+	else_if = {
+		limit = { current_age = age_3_discovery }
+		add = 25
+	}
+	else_if = {
+		limit = { current_age = age_4_reformation }
+		add = 40
+	}
+	else_if = {
+		limit = { current_age = age_5_absolutism }
+		add = 60
+	}
+	else_if = {
+		limit = { current_age = age_6_revolutions }
+		add = 45
+	}
+}

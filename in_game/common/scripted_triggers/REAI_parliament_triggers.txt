@@ -1,0 +1,88 @@
+﻿# REAI: the triggers of the parliament claim (TRY_REPLACE:prepare_for_war in
+# generic_actions/zz_REAI_parliament_addon.txt).
+
+# The Catholic claim of the age. Scope: the country that gets the claim.
+# Both read the lobby rule reai_claims_of_the_age through
+# reai_claims_of_the_age_apply; where they are false, prepare_for_war's
+# effect gives vanilla's claim (cb_parliament_conquer_province).
+reai_early_catholic_conquest_trigger = {
+	reai_claims_of_the_age_apply = yes
+	religion = religion:catholic
+	OR = {
+		current_age = age_1_traditions
+		current_age = age_2_renaissance
+	}
+}
+
+reai_late_catholic_conquest_trigger = {
+	reai_claims_of_the_age_apply = yes
+	religion = religion:catholic
+	current_age = age_3_discovery
+}
+
+# The lobby rule reai_claims_of_the_age (main_menu/common/game_rules/
+# reai_game_rules.txt): Everyone, AI Only (the default) or Off. Scope: the
+# country that gets the claim. The same form as the casus-belli rule's
+# reai_no_casus_belli_wars (auto_modifiers/REAI_auto_modifiers.txt).
+reai_claims_of_the_age_apply = {
+	OR = {
+		has_game_rule = reai_claims_of_the_age_everyone
+		AND = {
+			has_game_rule = reai_claims_of_the_age_ai
+			is_ai = yes
+		}
+	}
+}
+
+# The HRE immunity: a Catholic or Protestant ruler outside the Holy Roman Empire
+# gets no parliament claim on one of its members until the immunity ends (the
+# lobby rule reai_hre_immunity). Free: a target outside the Empire, the Emperor
+# himself, a ruler inside the Empire, a ruler of another faith.
+# Scope: the target country; scope:actor is the country asking.
+reai_parliament_hre_immunity_allows = {
+	OR = {
+		NOT = { exists = international_organization:hre }
+		reai_hre_immunity_has_ended = yes
+		NOT = { is_member_of_international_organization = international_organization:hre }
+		is_leader_of_international_organization = international_organization:hre
+		scope:actor = {
+			OR = {
+				is_member_of_international_organization = international_organization:hre
+				NOR = {
+					religion = religion:catholic
+					is_protestant = yes
+				}
+			}
+		}
+	}
+}
+
+# Scope: any. The War of Religions can start only from 1590 and may never start
+# (situations/war_of_religions.txt:4-28), so that option also ends at the Age of
+# Absolutism.
+reai_hre_immunity_has_ended = {
+	OR = {
+		has_game_rule = reai_hre_immunity_off
+		AND = {
+			has_game_rule = reai_hre_immunity_war_of_religions
+			OR = {
+				situation:war_of_religions = {
+					situation_has_ended = yes
+				}
+				current_later_age_5_absolutism_trigger = yes
+			}
+		}
+		AND = {
+			has_game_rule = reai_hre_immunity_discovery
+			current_later_age_3_discovery_trigger = yes
+		}
+		AND = {
+			has_game_rule = reai_hre_immunity_reformation
+			current_later_age_4_reformation_trigger = yes
+		}
+		AND = {
+			has_game_rule = reai_hre_immunity_absolutism
+			current_later_age_5_absolutism_trigger = yes
+		}
+	}
+}

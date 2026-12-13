@@ -1,0 +1,66 @@
+﻿# REAI: child education (1.4.2) - what reai_education_pulse does for one child
+# (character scope; root is the country whose monthly pulse runs). The tests
+# are scripted_triggers/REAI_education_triggers.txt.
+
+# One child, one month: the Expensive Education where it is due, else the
+# fitted one.
+reai_educate_child = {
+	if = {
+		limit = {
+			reai_expensive_education_is_due = yes
+		}
+		# given, not bought: no price is paid (the author, 2026-11-15). The
+		# flag closes this branch for the child for good - REAI gives once and
+		# never puts back what the game or a player changes afterwards.
+		set_child_education = child_education:expensive_in_depth_education
+		set_variable = reai_education_given
+	}
+	else_if = {
+		limit = {
+			has_child_education = balanced_education
+			NOT = { has_variable = reai_education_fitted }
+		}
+		reai_fit_education = yes
+	}
+}
+
+# The education of the child's best talent. Talent is read from the child's
+# own modifiers - its child trait (traits/05_child.txt), or whatever a mod
+# gives - so no vanilla number is copied; since 1.4 an education adds nothing
+# to these three (KB characters.child-education-is-talent-times-rate-since-1-4).
+# Two equal best talents take turns: administrative with diplomatic ->
+# Administrative, diplomatic with military -> Diplomatic, military with
+# administrative -> Military. Three equal talents (Prodigy, Gifted, Slow,
+# Idiot, or a trait too new to be read) fit no education: the child stays on
+# Balanced and is NOT flagged, so it is read again next month. At the pulse of
+# the day a child's trait arrives these three reads do not hold its talent yet
+# (game test of 2026-11-15: none of 68 such children fitted that day, all a
+# month on), and such a child must not be closed for good. The flag
+# is set inside each branch for that reason, and it is what lets a player
+# under Everyone put a child back on Balanced and keep it there.
+reai_fit_education = {
+	if = {
+		limit = {
+			modifier:character_adm_child_education >= modifier:character_dip_child_education
+			modifier:character_adm_child_education > modifier:character_mil_child_education
+		}
+		set_child_education = child_education:administrative_education
+		set_variable = reai_education_fitted
+	}
+	else_if = {
+		limit = {
+			modifier:character_dip_child_education >= modifier:character_mil_child_education
+			modifier:character_dip_child_education > modifier:character_adm_child_education
+		}
+		set_child_education = child_education:diplomatic_education
+		set_variable = reai_education_fitted
+	}
+	else_if = {
+		limit = {
+			modifier:character_mil_child_education >= modifier:character_adm_child_education
+			modifier:character_mil_child_education > modifier:character_dip_child_education
+		}
+		set_child_education = child_education:military_education
+		set_variable = reai_education_fitted
+	}
+}

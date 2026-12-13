@@ -1,0 +1,599 @@
+﻿namespace = reai_age_manager_events
+# The monarchy-only reforms below are asked for with government_type, and event
+# 8's with vanilla's age as well: is_allowed_for and is_implementable_in read
+# neither field (KB scope.is-allowed-for-skips-a-reforms-age-and-government).
+# 4. Çağ Better reform verme eventi
+reai_age_manager_events.1 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		government_reform:statute_of_monopolies = {
+			is_allowed_for = root
+		}
+		government_reform:statute_of_monopolies = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:statute_of_monopolies
+		}
+		num_open_reform_slots >= 1
+		# AI'ın Merkantilizm tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+		societal_value:mercantilism_vs_free_trade < -50
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:statute_of_monopolies
+	}
+	option = {
+		name = reai_age_manager_events.1.a
+	}
+}
+
+# 4. Çağ Better reform verme eventi
+reai_age_manager_events.2 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+		government_type = government_type:monarchy
+		government_reform:privy_council = {
+			is_allowed_for = root
+		}
+		government_reform:privy_council = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:privy_council
+		}
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:privy_council
+	}
+	option = {
+		name = reai_age_manager_events.2.a
+	}
+}
+
+# 3. Çağ Better reform verme eventi
+reai_age_manager_events.3 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+		government_reform:universal_serfdom = {
+			is_allowed_for = root
+		}
+		government_reform:universal_serfdom = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:universal_serfdom
+		}
+		# AI'ın serfdom tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+		societal_value:serfdom_vs_free_subjects < -50
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:universal_serfdom
+	}
+	option = {
+		name = reai_age_manager_events.3.a
+	}
+}
+
+# 3. Çağ Better reform verme eventi
+reai_age_manager_events.4 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+		government_type = government_type:monarchy
+		government_reform:the_court_of_wards_and_liveries = {
+			is_allowed_for = root
+		}
+		government_reform:the_court_of_wards_and_liveries = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:the_court_of_wards_and_liveries
+		}
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:the_court_of_wards_and_liveries
+	}
+	option = {
+		name = reai_age_manager_events.4.a
+	}
+}
+
+# 1 ve 2. Çağ Better reform verme eventi
+reai_age_manager_events.5 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+		government_type = government_type:monarchy
+		government_reform:royal_decree = {
+			is_allowed_for = root
+		}
+		government_reform:royal_decree = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:royal_decree
+		}
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:royal_decree
+	}
+	option = {
+		name = reai_age_manager_events.5.a
+	}
+}
+
+# 1 ve 2. Çağ Better reform verme eventi
+reai_age_manager_events.6 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+		government_type = government_type:monarchy
+		government_reform:privy_council = {
+			is_allowed_for = root
+		}
+		government_reform:privy_council = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:privy_council
+		}
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:privy_council
+	}
+	option = {
+		name = reai_age_manager_events.6.a
+	}
+}
+
+# 4. Çağ Better reform verme eventi
+reai_age_manager_events.7 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+		government_type = government_type:monarchy
+		government_reform:the_court_of_wards_and_liveries = {
+			is_allowed_for = root
+		}
+		government_reform:the_court_of_wards_and_liveries = {
+			is_implementable_in = root
+		}
+		NOT = {
+			has_reform = government_reform:the_court_of_wards_and_liveries
+		}
+	}
+	immediate = {
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		add_reform = government_reform:the_court_of_wards_and_liveries
+	}
+	option = {
+		name = reai_age_manager_events.7.a
+	}
+}
+
+# Unique reform verme eventi
+reai_age_manager_events.8 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		num_open_reform_slots >= 1
+	}
+	immediate = {
+		# Each reform's gates are the manager's (reai_unique_reform_manager): vanilla's
+		# age and government, which is_allowed_for does not read (KB
+		# scope.is-allowed-for-skips-a-reforms-age-and-government).
+		# The work runs here, not in the option: vanilla's hidden events
+		# do everything in immediate (KB events.hidden-event-shape).
+		# --- RUSYA / MUSCOVY ---
+		if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:sudebnik
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_reform:sudebnik = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:sudebnik
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:oprichnina
+				}
+				current_age_or_later = { age = age_4_reformation }
+				government_reform:oprichnina = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:oprichnina
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:prikazi_reform
+				}
+				current_age_or_later = { age = age_2_renaissance }
+				government_reform:prikazi_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:prikazi_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:razriadnyi_reform
+				}
+				current_age_or_later = { age = age_2_renaissance }
+				government_reform:razriadnyi_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:razriadnyi_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:state_controlled_church
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_reform:state_controlled_church = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:state_controlled_church
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:byzantine_court_ceremonies_reform
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_reform:byzantine_court_ceremonies_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:byzantine_court_ceremonies_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:chosen_rada_reform
+				}
+				current_age_or_later = { age = age_4_reformation }
+				NOT = { dynamic_historical_event_fired = flavor_rus.35 }
+				government_reform:chosen_rada_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:chosen_rada_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:collegium_reform
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_reform:collegium_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:collegium_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:russian_absolutism
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_reform:russian_absolutism = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:russian_absolutism
+		}
+		# --- OSMANLI ---
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:enderun_interior_service
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_reform:enderun_interior_service = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:enderun_interior_service
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:ottoman_imperial_harem
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_reform:ottoman_imperial_harem = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:ottoman_imperial_harem
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:ottoman_eunuch_viziers
+				}
+				current_age_or_later = { age = age_4_reformation }
+				government_reform:ottoman_eunuch_viziers = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:ottoman_eunuch_viziers
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:sekban_system
+				}
+				current_age_or_later = { age = age_4_reformation }
+				government_reform:sekban_system = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:sekban_system
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:legacy_of_osman
+				}
+				government_reform:legacy_of_osman = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:legacy_of_osman
+		}
+		# --- FRANSA ---
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:gabelle
+				}
+				government_reform:gabelle = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:gabelle
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:fra_code_louis
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_reform:fra_code_louis = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:fra_code_louis
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:french_centralized_monarchy
+				}
+				current_age_or_later = { age = age_2_renaissance }
+				government_reform:french_centralized_monarchy = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:french_centralized_monarchy
+		}
+		# --- CASTILE / SPAIN ---
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:casa_de_contratacion
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_type = government_type:monarchy
+				government_reform:casa_de_contratacion = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:casa_de_contratacion
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:system_of_councils_reform
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_type = government_type:monarchy
+				government_reform:system_of_councils_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:system_of_councils_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:royal_factories_reform
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_type = government_type:monarchy
+				government_reform:royal_factories_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:royal_factories_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:royal_council_of_castile
+				}
+				current_age_or_later = { age = age_3_discovery }
+				government_type = government_type:monarchy
+				government_reform:royal_council_of_castile = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:royal_council_of_castile
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:nueva_planta
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_type = government_type:monarchy
+				government_reform:nueva_planta = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:nueva_planta
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:intendancy_system
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_type = government_type:monarchy
+				government_reform:intendancy_system = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:intendancy_system
+		}
+		# --- AUSTRIA ---
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:libertas_affectandi
+				}
+				government_reform:libertas_affectandi = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:libertas_affectandi
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:austrian_archduchy_reform
+				}
+				current_age_or_later = { age = age_2_renaissance }
+				government_type = government_type:monarchy
+				government_reform:austrian_archduchy_reform = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:austrian_archduchy_reform
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:hab_geheimer_rat
+				}
+				current_age_or_later = { age = age_5_absolutism }
+				government_reform:hab_geheimer_rat = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:hab_geheimer_rat
+		}
+		# --- NAPLES ---
+		else_if = {
+			limit = {
+				NOT = {
+					has_reform = government_reform:serene_republic_of_naples
+				}
+				government_type = government_type:republic
+				government_reform:serene_republic_of_naples = {
+					is_allowed_for = root
+					is_implementable_in = root
+				}
+			}
+			add_reform = government_reform:serene_republic_of_naples
+		}
+	}
+	option = {
+		name = reai_age_manager_events.8.a
+	}
+}

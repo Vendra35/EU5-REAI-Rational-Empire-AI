@@ -1,0 +1,217 @@
+﻿# Named zzz_ on purpose (2026-09-28): the define files of vanilla and every mod
+# are read in ONE list sorted by file name, case-sensitively, and the last file
+# read wins; zz_REAI_ sorted before a lowercase zz_ file of another mod, which won
+# (KB override.define-files-are-read-in-one-case-sensitive-name-order-across-mods).
+NAI = {
+	# ------ New 1.2.2 update defines start ------
+	AI_UPGRADE_CITY_LOW_MANPOWER_UTILITY = 0.075	# AI desire to build more towns when limited on manpower. 0.035 vanila
+	# AI_LOGISTIC_DISTANCE_UTILITY = 0.005
+	# AI_LAND_MORALE_MODIFIER_UTILITY = 0.25
+	# ----- Pathfinding, Access and Logistics -----
+	# AI_PERFORMANCE_PATHFIND_DISTANCE_THRESHOLD = 250	# AI will not pathfind for objectives that are further away than this distance, instead it will just pick a random objective
+	# MILITARY_ACCESS_MAX_OBJECTIVES = 5	# AI will not try to get more than this many military access objectives at once
+	# AI_LOW_FOOD_PERCENTAGE_THRESHOLD = 0.5	# AI will consider itself low on food if it has less than this percentage of its monthly food consumption in stockpile
+	# ---------------------------------------------------
+	# AI_AWAIT_REINFORCING_ARMY_DISTANCE_MAX = 50	# 2026-09-26: back to vanilla (35) - armies waited for collaborators from further away, and sat while they came
+	# AI_AWAIT_REINFORCING_ARMY_DISTANCE_MIN = 28	# 2026-09-26: back to vanilla (20)
+	# ------ New 1.2.2 update defines end ------
+	# These three stay OFF on purpose. Players report an AI that sits still in
+	# its own land while an invader operates elsewhere; the author tried every
+	# value of all three, saw no change, then removed the mod and reproduced
+	# the same idle defender in UNMODDED vanilla (and with another AI mod).
+	# It is the base game's behaviour and no script mod has a lever on it.
+	# KB: ai.an-idle-defender-in-its-own-land-is-vanilla-not-a-mod
+	# AI_WAIT_FOR_JOINING_UNIT_STRENGTH_THRESHOLD = 0.33	# AI will wait for joining units if they are at least this strong of the target
+	# AI_REINFORCE_BATTLE_STRENGTH_TRESHOLD = 0.65	# AI will not reinforce battles if their side already have this strength percentage compared to all units in the battle
+	# AI_REINFORCE_BATTLE_DISTANCE_LIMIT = 3	# AI will not look for battles to reinforce that are more than that many locations away
+	AI_REINFORCE_ONGOING_BATTLE_DISTANCE = 3	# How many locations away AI will try and look to move their arimes to reinforce ongoing combat
+	AI_ENEMY_LAND_SUPREMACY_THRESHOLD = 4	# vanilla 3    - AI on the defensive only turtles when meaningfully outnumbered, so a roughly even defender still manoeuvres instead of hanging back
+	AI_UPGRADE_BUILDING_UTILITY = 0.04
+	AI_BUFFER_TAX_BASE_FACTOR = 1
+	MAX_LOANS_FOR_MERCS = 1
+	AI_UNINTEGRATED_LAND_EXPANSION_PENALTY = 1
+	# AI_LAND_ARMY_MERGE_THRESHOLD = 0.95	# 2026-09-26: back to vanilla (0.80) - at 0.95 nearly every idle army merged into one stack that could besiege one place at a time
+	FOG_OF_WAR_FORGET_CHANCE = 0.5
+	# ------- Forts Start -------
+	FORT_PROTECTION_BORDER_MULT = 200	# vanilla 20 - AI borders were left without forts and sieged at once
+	AI_ALLOWED_FORT_BUDGET = 0.07	# vanilla 0.1
+	AI_OVERLAPPING_ZOC_PENALTY_FACTOR = -4.2	# vanilla -2.1 - 'Bigger negative value means AI is more forbidden to make forts with overlapping ZOC'; doubled in 1.3.2 so the forts the border weight draws to the frontier spread out instead of standing side by side
+	# ------- Forts End -------
+	REGIMENT_RECRUITMENT_COST_FACTOR = 0.2	# multiplier for how much we care about the cost of regiments vs budget
+	AI_MAINTENANCE_BUDGET_RATIO = 0.5	# vanilla 0.2 - how much of monthly income is allocated for maintenance budget of armies and navies. The REST of the income funds every other maintenance slider, colonial and exploration included, so this cannot be raised without starving them
+	AI_MAINTENANCE_BUDGET_RATIO_AGE_INCREASE = 0.02	# vanilla 0.025 - how much the maintenance budget ratio increases per age. Kept low on purpose: the increase peaks in the colonial ages, where the leftover income has to pay for colonies
+	HUNT_ARMIES_MAX_RADIUS = 28
+	HUNT_ARMIES_WIN_CHANCE_SPLIT = 0.95	# Split up the army if it has more than this win chance
+	HUNT_ARMIES_MAX_SPLINTERS = 2	# vanilla 6 - Don't split into more armies than this
+	HUNT_ARMIES_DESIRED_STRENGTH_MULT = 1.1	# vanilla 1.5 - with an honest battle estimate the hunt needs only a small margin over the enemy
+	HUNT_ARMIES_STAY_PRIO = 0.025	# vanilla 0.05 - the AI leaves its base for smaller tasks instead of sitting on it
+	HUNT_ARMIES_CONFRONT_FACTOR = 2.5	# vanilla 2.0 - a hunting army initiates the battle rather than shadowing the enemy
+	HUNT_NAVIES_DESIRED_STRENGTH_MULT = 1.25
+	HUNT_ARMIES_AI_MAX_DISTANCE = 10	# Maximum distance AI will have between base location and important province
+	HUNT_ARMIES_AI_RADIUS_BUFFER = 4	# Additional objective radius
+	HUNT_ARMIES_AI_MAX_NUM_OBJECTIVES = 6	# How many simultaneous HUNT_ARMIES objectives the AI will have at most (soft cap)
+	HUNT_ARMIES_AI_WAR_GOAL_VALUE = 1.1
+	HUNT_ARMIES_AI_ENEMY_VALUE_FACTOR = 1
+	HUNT_ARMIES_AI_REACHABLE_FACTOR = 25
+	AVOID_BATTLES_PATHFIND_CONFRONT_FACTOR = 0.8	# This factor determines how likely the AI is to initiate a battle, as opposed to just staying close by 
+	# The AI's estimate of a battle before it takes one. 2026-09-26: back to vanilla (16 and 1.1).
+	# At 25 and 2.75 the AI weighed the enemy far above its real strength, so armies that should
+	# have marched stayed home (a player's report: 300k men idle beside an undefended enemy).
+	# BATTLE_WIN_CHANCE_SENSITIVITY = 25
+	# BATTLE_WIN_CHANCE_ENEMY_BIAS = 2.75
+	DEFAULT_REGULAR_ARMY_PREFERENCE = 3.5	#Default number at 0% War Balance
+	DEFAULT_LEVY_ARMY_PREFERENCE = 0.95
+	LEVY_ARMY_PREFERENCE_FACTOR = 0.1	#With negative numbers the reliance on those units will grow instead.
+	# ------- Mercs -------
+	# DEFAULT_MERCENARY_ARMY_PREFERENCE = 0.5
+	# DEFAULT_MERCENARY_NAVY_PREFERENCE = 0.5
+	# MERCENARY_ARMY_PREFERENCE_FACTOR = 1
+	# MERCENARY_NAVY_PREFERENCE_FACTOR = 1
+	# AI_MERCENARY_COST_UTILITY = -0.45
+	# USE_MERCENARIES_IN_WAR_WEIGHT_MULT = 0.65	# vanilla 1
+	# ------- ESTATES -------
+	AI_ESTATE_SATISFACTION_TARGET_FOR_GRANTING_PRIVILEGES = 0.6	# when below this target satisfaction (excluding temp modifiers) we want to grant a privilege
+	# ------- SUBJECT -------
+	#all these cumulative multiply the total war-worth  if true..
+	PEACE_MAKE_SUBJECT_BASE_FACTOR = 0.99
+	PEACE_MAKE_SUBJECT_OTHER_DOMINANT_CULTURE = 2
+	PEACE_MAKE_SUBJECT_OTHER_DOMINANT_RELIGION = 2.75
+	PEACE_MAKE_SUBJECT_TOO_MUCH_TO_INTEGRATE = 3
+	AI_ANNEX_SUBJECT_DISTANCE_THRESHOLD = 30	# How far it can be between borders until AI does not want to annex a subject
+	AI_ANNEX_SUBJECT_BORDERING_CONTROL_NEEDED = 0.25	# AI will only subjugate another country if they have at least this much bordering control
+	# ------- REALLY IMPORTANT -------
+	AI_CONQUER_TREATY_DESIRE_ADJECENT = 100	# score bonus for picking neighboring locations in peace deal, other locations get 1/bonus penalty
+	AI_CONQUER_TREATY_DESIRE_POTENTIAL_BORDERGORE = 0.25	# Score penalty for when AI is taking a location that will maybe cause bordergore
+	AI_CONQUER_TREATY_DESIRE_SMALL_AREA_FACTOR = 1.2
+	AI_CONQUER_TREATY_DESIRE_SAME_PROVINCE = 300
+	# ------- PEACE -------
+	EARLY_PEACE_TIME_MONTHS = 12	#How many months need to pass for Ai to lose the early war peace acceptance modifier
+	EARLY_PEACE_TIME_BASE = 75	#How much negative acceptance is added by the early war modifier
+	PEACE_CEDE_CITY_BASE_MULTIPLIER = 0.33	# Prefer taking provinces not cities
+	# PEACE_RELEASE_COUNTRY_CUT_RIVAL_FACTOR = 0.005	#How much cutting a rival/threat is valued when releasing a country via a peace deal
+	# PEACE_RELEASE_COUNTRY_STRENGTH_REQUIREMENT = 0.005	#How strong a nation needs to be relative to us to consider them a threat we need to cut in size
+	# PEACE_RELEASE_COUNTRY_RIVAL_FACTOR = 0.025	#How many times more does Ai value releasing countries from their rival than just a big country
+	# MINIMUM_MONTHS_BETWEEN_EXPANSION removed 2026-09-19: the 1.3.11 engine no longer reads it
+	# (vanilla's own 00_defines.txt line logs defines.cpp:230), and 12 was vanilla's value anyway.
+	AI_VERY_SMALL_TARGET_MULTIPLIER = 0.5	# vanilla 0.33 (0.1 until 1.4; ours was 0.2, which 1.4 left BELOW vanilla) - lets large AIs absorb neighbouring minnows into contiguous powers instead of ignoring them, reducing the frozen-bordergore look
+	DEFAULT_AGGRESSIVENESS = 1.75	#Vanilla -1.05. Slightly elevated for proactive AI. #Higher = more aggressive.
+	AI_RECOVER_MORALE_THRESHOLD = 55	# vanilla 66   - AI rests its armies at a lower morale band, so it presses a winning fight instead of disengaging while still ahead
+	POWER_BALANCE_AGGRESSIVENESS_FACTOR = 10	#Vanilla 20. 
+	# ------- REALLY IMPORTANT -------
+	EXPECTED_WAR_SCORE_BASE = 50	#How much warscore Ai expects to get in a war.
+	PEACE_DEAL_INTEGRATION_LIMIT_MULTIPLIER = 5
+	AI_NORMAL_SATISFACTION_TARGET = 0.51
+	AI_SAVING_MODE_SATISFACTION_TARGET = 0.41
+	AI_TOO_STRONG_ALLY = 1.6	# Ai will try to avoid countries that would make the balance of power go above this fraction in comparison to their target strength when looking for allies against strong neighbors
+	AI_TOO_WEAK_ALLY = 0.6	# Ai will try to avoid countries that are below this fraction of our strength when looking for allies against strong neighbors
+	# AI_PEACE_CHECK_DAYS = 180
+	GUARANTEEING_SUBJUGATION_FACTOR = 0
+	DISTANT_WAR_BORDER_DISTANCE = 60
+	DISTANT_WAR_CONQUEST_FACTOR = 0.001
+	# Wars only with a casus belli (the no-CB ban is REAI_auto_modifiers.txt): plan wars where a CB exists
+	AI_USE_CONQUER_CB_FACTOR = 40	# vanilla 25: score multiplier for a target we hold a usable CB on
+	NO_CASUS_BELLI_CONQUEST_FACTOR = 0.15	# vanilla 0.8: a target without a CB is worth far less
+	MONTHS_TO_WAIT_FOR_CASUS_BELLI = 32	#How many months will Ai wait for a potential casus belli from script before declaring a no CB or abandoning the war
+	MONTHS_TO_WAIT_FOR_MAINTENANCE = 8	#How many months will Ai wait for maintenance sliders to go up before declaring a war
+	AI_CONQUER_TREATY_DESIRE_FROM_WORTH_MULT = 0.8
+	AI_CONQUER_TREATY_DESIRE_NOT_WARGOAL_MULT = 0.75
+	AI_MAXIMUM_ARMY_VS_NAVY_BUDGET_ALLOCATION = 0.85	# maximum allocation budget for land vs navy based on society value
+	# 2026-09-27: a landing point is scored with a bonus for a port (5.0) and a penalty
+	# per unit of enemy combat strength there; at vanilla's 0.001 the penalty is nothing
+	# beside the port bonus, so the AI lands a few thousand men next to an enemy army
+	# and loses them. Ten times the penalty; how much is enough is to be measured.
+	AI_NAVAL_INVASION_THREAT_WEIGHT = 0.01	# vanilla 0.001
+	# ------- Which units the AI unlocks and fields -------
+	# These matter more since AAMO 1.2.1: it asks the engine for the BEST unit
+	# of a category, so a country's unique regiments are actually recruited
+	# once their advance is in - which makes unlocking them worth more than
+	# vanilla assumes.
+	AI_UNLOCK_SPECIAL_UNIT_FACTOR = 5	# vanilla 3 - score multiplier for AI to unlock techs that give special units
+	AI_UNLOCK_UNIT_QUALITY_SCORE = 0.15	# vanilla 0.1 (1.4 rescaled it from 100, ours was 150) - extra score based on quality difference between a current unit and its potential upgrade
+	AI_UNIT_CATEGORY_WEIGHT_FROM_POWER = 15	# vanilla 10 - how much power modifiers to unit categories influence AI army composition, so a country fields what its advances and government make it good at
+	# ------- How much the AI may build at once -------
+	# REAI already says WHERE to build (the control gate and 23 important_for_AI
+	# buildings); these say how fast. Vanilla lets an AI start construction in
+	# 5% of its locations a month and 2% for one building type. Doubled, which
+	# is the line this mod already takes for army and fleet construction
+	# (AI_ALLOWED_ARMY_CONSTRUCTIONS_TAX_BASE_DIVIDER 100 -> 50, below). A
+	# smaller step would round away entirely: at 5% a twenty-location country
+	# starts one building a month, and 7% of twenty is still one.
+	# The brake: AI_ALLOWED_BUILDING_MAINTENANCE caps building upkeep as a share of income
+	# (times AI_BUILDING_MAINTENANCE_LEEWAY 1.20); above it the AI CLOSES buildings.
+	# 2026-09-26: 0.25 -> 0.3 after a player's report of an AI England closing every
+	# shipyard but London's - a shipyard earns no gold and carries heavy goods upkeep,
+	# so it is the first to go. The colonial slider still has the other 70%.
+	AI_ALLOWED_PARALLEL_TOTAL_CONSTRUCTION_RATIO = 0.1	# vanilla 0.05 - allowed to start new constructions in this share of our locations each monthly tick
+	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO = 0.04	# vanilla 0.02 - allowed to build the same type of building in this share of our locations in parallel
+	AI_ALLOWED_BUILDING_MAINTENANCE = 0.3	# vanilla 0.25
+	AI_ALLOWED_NAVAL_CONSTRUCTIONS_TAX_BASE_DIVIDER = 50	# Taxbase divided by this is how many parallel fleet constructions AI is allowed
+	AI_ALLOWED_ARMY_CONSTRUCTIONS_TAX_BASE_DIVIDER = 50	# Taxbase divided by this is how many parallel armies constructions AI is allowed
+	MONTHLY_MANPOWER_PER_BASE_TAX_REFERENCE = 0.08	# This is how big manpower pool AI wants based on their tax base
+	MAXIMUM_MANPOWER_MAXIMUM_VALUE = 0.95	# This is how hard they will try to reach their manpower pool target
+	AI_ESSENTIAL_MANPOWER_UTILITY_VALUE = 0.75	# This is how hard they will try to reach their essential manpower pool target, which is enough to maintain their armies and have enough replenishment to rebuild them fast
+	AI_DESIRED_ARMY_MANPOWER_RECOVERY_MONTHS = 240	# Ai will try to have enough manpower recovery to rebuild their whole current army in that many months - INCREASED FOR MOD TO PREVENT DELETION
+	AI_REQUIRED_MANPOWER_SURPLUS_MARGIN = 0.33333	# vanilla 0.33333, set on purpose - AI needs this much % of monthly manpower reserved for reinforcements. At REAI's 0.15 (until 1.4.3) the median manpower pool of AI countries with 5,000+ regulars stood near 22% of its maximum in 1517-1597, at 0.33333 near 54% (observer runs R1, F1 and F2, 2026-11-24)
+	AI_RELEASE_SUBJECT_AREA_MINIMUM_SIZE = 2	# Minimum owner area size neede for an AI to release that area as a subject
+	SAFE_AMOUNT_OF_ANTAGONISM = 60	#Ai will try not to expand above this, it's NOT their target antagonism when peacing out
+	DEFAULT_CHANCE_OF_EXPANSION = 0.33	# vanilla 0.30 (0.25 until 1.4) - How likely AI is to start a war plan against other nations each month
+	AI_FOW_FORGET_CHASE_ARMY_CHANCE = 0.125	# chance that AI will forget a chase army objective about an army that goes into fow
+	# ------- These two defines adjust AI desire to maintain a profit margin for their country -------
+	AI_PROFIT_MARGIN_TARGET = 0.1	# the desired profit margin
+	AI_DEVELOPMENT_UTILITY = 0.18	# vanilla 0.1
+	# ------- Saving mode defines, used mainly when AI enters saving modes: low and high. Goal is to try to stay afloat during bankruptcies and repay loans -------
+	AI_SAVING_MODE_MONTHS_TO_REPAY_DEBT = 180	# AI will try to have a balance which would allow to repay their debts in that many months
+	AI_ESTATE_SATISFACTION_QUAD_UTIL = 4
+	AI_SAVING_MODE_LOW_STABILITY_GROWTH = 0.35	# Stability growth target when below AI_SAVING_MODE_STABILITY_THRESHOLD
+	AI_SAVING_MODE_HIGH_STABILITY_GROWTH = 0.1	# Stability growth target when above AI_SAVING_MODE_STABILITY_THRESHOLD
+	AI_STABILITY_INHERENT_UTILITY = 0.95	# AI diminishing inherent willingness to invest in stability slider up to 100
+	AI_STABILITY_LINEAR_INHERENT_UTILITY = 3	# vanilla 1.5 (1 until 1.4) - AI linear willingness to invest up to 0 stability
+	AI_EMBRACE_INSTITUTION_STABILITY_UTILITY = 0.15	# AI extra willingness to invest in stability slider when it is close to embracing institutions
+	#1.0.10 Knapsack peace deal changes
+	AI_PERFORMANCE_ATTACH_UNIT_MAX_DISTANCE = 300	# maximum distance AI allied units are allowed to travel to attach, shorter number saves more performance on pathfinding
+	AI_LITERACY_GLOBAL_GROWTH_RATE_IMPORTANCE = 0.15
+	PEACE_STALLED_WAR_THRESHOLD = 4
+	PEACE_KNAPSACK_EXTRAS = 1	# Number of times knapsack algo is run by default with (different) pre-selected treaties
+	PEACE_KNAPSACK_EXTRAS_MAX = 5	#absolute max number of tries it will do if it can't find anything that works
+}
+
+NCharacter = {
+	AI_MAX_FEMALE_MARRIAGE_AGE = 36
+	AI_MIN_MARRIAGE_AGE = 18
+}
+
+NDiplomacy = {
+	PEACE_LOAN_SIZE_MULTIPLIER_FOR_MAX_WARSCORE_GOLD = 4	#how many times the country's loan size can be taken for the max war score amount
+	PEACE_MAX_WARSCORE_FOR_GOLD = 15	#most war score that can be used to take gold
+	WAR_ENTHUSIASM_ALLY_BASE_RELUCTANCE_MULT = 1.25
+	ANTAGONISM_FOR_COALITION = 55
+	WAR_ENTHUSIASM_BASE = 0.6
+	WAR_ENTHUSIASM_TIME_MONTHS = 50	# Months of additional AI stubbornness in a war
+	WAR_ENTHUSIASM_TIME_EARLY_FACTOR = 0.01	# During months of stubbornness the effect of time passed is multiplied by this
+	WAR_ENTHUSIASM_TIME_LATE_FACTOR = 0.02
+	WAR_ENTHUSIASM_ATTACKING_SIEGE = 0.4
+	WAR_ENTHUSIASM_DEFENDING_SIEGE = -0.6
+}
+
+NCombat = {
+	DAYS_PER_SIEGE_PHASE = 24	# vanilla 30
+	# INITIATIVE_CHANCE_EACH (ours 0.04, vanilla 0.025) left this file on 2026-11-22: 1.4.9 split it into
+	# INITIATIVE_CHANCE_EACH_DAILY and _HOURLY for its tick_rate rule and reads the old name no more. A combat
+	# value for every country, the player's too, so it stays at vanilla's in both.
+	PRESTIGE_FROM_LAND = 0.75	# vanilla 0.5 - land battles a reliable prestige source
+	PRESTIGE_FROM_NAVAL = 0.75	# vanilla 0.5 - naval battles a reliable prestige source
+	PRESTIGE_VS_RIVAL = 2	# vanilla 1.5 - beating rivals matters more
+	DAYS_PER_SIEGE_PHASE_WITHOUT_FORT = 10	# vanilla 15
+}
+
+# NMercenary = {
+# 	MERCENARY_ARMY_UNIT_MAX_SIZE = 80             # vanilla 150  - max merc stack matches a real army corps
+# 	MERCENARY_MANPOWER_REPLENISH_TIME_DAYS = 12600 # vanilla 7200 - merc pools refill far slower, so a region drained by a major mercenary war stays tapped for years and a wiped host cannot simply be re-bought
+# 	MERCENARY_SUBUNITS_AVAILABLE_PER_ADM_POINT = 0.10 # vanilla 0.25 - one-province minors can't field huge merc hosts
+# 	MERCENARY_RECRUITMENT_DISTANCE_FACTOR = 0.04   # vanilla 0.025 - regional merc pool / distance cost
+# 	MERCENARY_LEADER_DISTANCE_MULTIPLIER = 0.0008  # vanilla 0.0005 - leader mileage cost over distance
+# 	MERCENARY_NAVY_UNIT_MAX_SIZE = 18              # vanilla 25    - smaller naval merc stacks
+# 	MERCENARY_GATHERING_TIME_BASE = 30            # vanilla 14    - a hired company takes longer to gather, so mercenaries are a deliberate mid-war reinforcement rather than an instant counter-stack
+# 	MERCENARY_LEADER_ABILITY_WEIGHT = 67          # vanilla 50    - raises the price curve for the highest-ability captains, which is exponential in ability so only elite captains cost meaningfully more while modest ones stay affordable
+# 	MERCENARY_LEADER_BASE_PRICE = 70              # vanilla 50    - raises the base price of hiring a captain so fielding a swarm of captains to dodge the stack-size cap costs more, while a single modest captain stays accessible
+# }

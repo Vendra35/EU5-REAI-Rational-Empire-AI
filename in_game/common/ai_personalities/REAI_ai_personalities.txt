@@ -1,0 +1,41 @@
+﻿# REAI: its own AI personality, and one delta to a vanilla one.
+#
+# This file replaces REAI's former whole copy of 00_ai_personalities.txt, which
+# froze vanilla's personalities at the version it was copied from.
+# ai_competitive is a new key; the ai_opportunistic line is injected as a delta, so
+# vanilla's own values keep following patches. Whether ai_personalities
+# accepts TRY_INJECT is to be confirmed in game (docs/NEXT-WORK.md).
+
+ai_competitive = {
+	color = hsv { 0.055 0.544 0.598 }
+	modifier = {
+		# Willingness
+		aggressiveness_modifier = 0.1
+		# -0.15: bold, not reckless (vanilla runs from -0.2, aggressive, to 0.3; it was -0.5)
+		carefulness_modifier = -0.15
+		ai_months_between_wars = -3
+		# Tolerance
+		war_declaration_stab_hit_tolerance = 1
+		war_declaration_war_exhaustion_tolerance = 0.1
+		coalition_strength_tolerance = -0.1
+		expected_warscore_modifier = 0.15
+		# Priorities
+		control_importance_modifier = 0.15
+		manpower_importance_modifier = 0.1
+		stability_importance_modifier = -0.1
+		unintegrated_land_expansion_penalty_modifier = -0.1
+		ai_force_annexation_modifier = 0.5
+		ai_opinion_bias = -0.05
+		# 3, vanilla's bias for militarist, isolationist and diplomat policies (1.4 rescaled them from 0.3; its expansionist carries 15)
+		bias_for_administrative_policies = 3
+		ai_government_power_target_modifier = 0.2
+		dynastic_acquisition_preference_modifier = -0.7
+	}
+
+}
+
+TRY_INJECT:ai_opportunistic = {
+	modifier = {
+		mercenary_units_preference_modifier = 35	# vanilla's ai_aggressive carries 15 (1.4 rescaled it from 0.15, ours was 0.35)
+	}
+}

@@ -1,0 +1,162 @@
+﻿l_english:
+
+# AI Personality names (used as PdxDataLocalize(GetKey()) in CAiPersonality::GetName)
+ ai_competitive: "Competitive"
+
+# AI Personality descriptions (key + "_desc")
+ ai_competitive_desc: "This nation expands against its smaller neighbours, but values control and government power over sheer size, and tries not to provoke a coalition against itself."
+
+# Generic actions (AI-only; the names are what the engine logs if they are missing)
+ reai_unique_reform_manager: "REAI: Unique Reform Manager"
+ reai_unique_reform_manager_desc: "Lets the AI adopt the unique reforms its country is entitled to as soon as it can."
+ reai_age2_reform_fixer: "REAI: Renaissance Reform Manager"
+ reai_age2_reform_fixer_desc: "Lets the AI adopt the stronger reforms of the Age of the Renaissance."
+ reai_age3_reform_fixer: "REAI: Discovery Reform Manager"
+ reai_age3_reform_fixer_desc: "Lets the AI adopt the stronger reforms of the Ages of Discovery and Reformation."
+ reai_age4_reform_fixer: "REAI: Reformation Reform Manager"
+ reai_age4_reform_fixer_desc: "Lets the AI adopt the stronger reforms of the Age of Reformation."
+
+# Options of the hidden reform events (never shown; the engine still reads the key)
+ reai_age_manager_events.1.a: "Adopt the reform"
+ reai_age_manager_events.2.a: "Adopt the reform"
+ reai_age_manager_events.3.a: "Adopt the reform"
+ reai_age_manager_events.4.a: "Adopt the reform"
+ reai_age_manager_events.5.a: "Adopt the reform"
+ reai_age_manager_events.6.a: "Adopt the reform"
+ reai_age_manager_events.7.a: "Adopt the reform"
+ reai_age_manager_events.8.a: "Adopt the reform"
+
+# Auto modifier (REAI_auto_modifiers.txt): the source name in a modifier tooltip
+ AUTO_MODIFIER_NAME_reai_no_casus_belli_wars: "Wars Need a Casus Belli (REAI)"
+ AUTO_MODIFIER_DESC_reai_no_casus_belli_wars: "No [country|e] may declare [wars|e] without a proper [casus_belli|e]."
+ AUTO_MODIFIER_NAME_reai_ai_requires_casus_belli: "AI Plans Wars Only with a Casus Belli (REAI)"
+ AUTO_MODIFIER_DESC_reai_ai_requires_casus_belli: "This [country|e] only plans [wars|e] it can declare with a [casus_belli|e]."
+
+# Lobby rule (main_menu/common/game_rules/reai_game_rules.txt)
+ rule_reai_no_cb_wars: "(REAI) Wars Need a Casus Belli"
+ setting_reai_no_cb_wars_everyone: "Everyone"
+ setting_reai_no_cb_wars_everyone_desc: "No country, the player's included, may declare a war without a casus belli. The AI also plans its wars only where it has one."
+ setting_reai_no_cb_wars_ai: "AI Only"
+ setting_reai_no_cb_wars_ai_desc: "AI countries may not declare a war without a casus belli and plan their wars only where they have one; players keep the choice."
+ setting_reai_no_cb_wars_off: "Off (Vanilla)"
+ setting_reai_no_cb_wars_off_desc: "Wars without a casus belli are allowed, as in the base game."
+
+# The papal claim (generic_actions, casus_belli and wargoals/REAI_papal_claim.txt)
+ reai_request_papal_claim: "Request a Papal Claim"
+ reai_request_papal_claim_desc: "The Holy Father's word settles quarrels between Catholic princes. While we stand in his favour, he may bless our claim on a [province|e] held by a Catholic ruler he thinks little of."
+ reai_request_papal_claim_tt: "Select a Catholic [country|e] of which [GetCountry('PAP').GetName] has an [opinion|e] below 50, to gain a [ShowCasusBelliName('cb_reai_papal_claim')] [casus_belli|e] on it."
+ reai_recently_requested_papal_claim: "We recently asked the Pope to bless a claim"
+ cb_reai_papal_claim: "Papal Blessed Claim"
+ cb_reai_papal_claim_PROV: "Papal Blessed Claim on [PROVINCE.GetName]"
+ cb_reai_papal_claim_desc: "The Pope has blessed our claim to this [province|e], and few Catholic princes will call the war unjust."
+ war_goal_reai_papal_claim: "Take [PROVINCE.GetNameWithNoTooltip]"
+ war_goal_reai_papal_claim_desc: "[war_goal|e] is to take [PROVINCE.GetNameWithNoTooltip]."
+
+# The Catholic claims of the age (casus_belli and wargoals/REAI_parliament_era_claims.txt)
+ cb_reai_early_catholic_conquest: "Feudal Claim"
+ cb_reai_early_catholic_conquest_PROV: "Feudal Claim on [PROVINCE.GetName]"
+ cb_reai_early_catholic_conquest_desc: "Between Catholic princes of a feudal age, a war needs the pretext of an old inheritance, and the other courts make it cost dearly."
+ war_goal_reai_early_catholic_conquest: "Take [PROVINCE.GetNameWithNoTooltip]"
+ war_goal_reai_early_catholic_conquest_desc: "[war_goal|e] is to take [PROVINCE.GetNameWithNoTooltip]."
+ cb_reai_early_religious_conquest: "Claim against Another Faith"
+ cb_reai_early_religious_conquest_PROV: "Claim against Another Faith on [PROVINCE.GetName]"
+ cb_reai_early_religious_conquest_desc: "Against a ruler outside the Catholic faith, the restraints that bind Christian princes to one another do not hold."
+ war_goal_reai_early_religious_conquest: "Take [PROVINCE.GetNameWithNoTooltip]"
+ war_goal_reai_early_religious_conquest_desc: "[war_goal|e] is to take [PROVINCE.GetNameWithNoTooltip]."
+ cb_reai_late_catholic_conquest: "Princely Claim"
+ cb_reai_late_catholic_conquest_PROV: "Princely Claim on [PROVINCE.GetName]"
+ cb_reai_late_catholic_conquest_desc: "As the old feudal bonds loosen, a prince needs a lesser pretext to take land from another, though the courts of Christendom still take note."
+ war_goal_reai_late_catholic_conquest: "Take [PROVINCE.GetNameWithNoTooltip]"
+ war_goal_reai_late_catholic_conquest_desc: "[war_goal|e] is to take [PROVINCE.GetNameWithNoTooltip]."
+ reai_hre_immunity_tt: "Catholic and Protestant rulers outside the Holy Roman Empire get no parliament claim on its members, save on the Emperor, until the immunity ends (game rule)."
+
+# Lobby rule (main_menu/common/game_rules/reai_game_rules.txt)
+ rule_reai_hre_immunity: "(REAI) HRE Immunity from Parliament Claims"
+ setting_reai_hre_immunity_war_of_religions: "Until the War of Religions Ends"
+ setting_reai_hre_immunity_war_of_religions_desc: "Catholic and Protestant rulers outside the Holy Roman Empire get no parliament claim on its members until the War of Religions has ended, or at the latest until the Age of Absolutism."
+ setting_reai_hre_immunity_discovery: "Until the Age of Discovery"
+ setting_reai_hre_immunity_discovery_desc: "The immunity ends when the Age of Discovery begins."
+ setting_reai_hre_immunity_reformation: "Until the Age of Reformation"
+ setting_reai_hre_immunity_reformation_desc: "The immunity ends when the Age of Reformation begins."
+ setting_reai_hre_immunity_absolutism: "Until the Age of Absolutism"
+ setting_reai_hre_immunity_absolutism_desc: "The immunity ends when the Age of Absolutism begins."
+ setting_reai_hre_immunity_off: "Off (Vanilla)"
+ setting_reai_hre_immunity_off_desc: "No immunity: any ruler may get a parliament claim on members of the Holy Roman Empire, as in the base game."
+
+# Lobby rule (main_menu/common/game_rules/reai_game_rules.txt)
+ rule_reai_claims_of_the_age: "(REAI) Catholic Claims of the Age"
+ setting_reai_claims_of_the_age_everyone: "Everyone"
+ setting_reai_claims_of_the_age_everyone_desc: "Every Catholic country, the player's included, gets the claim of its age from parliament's Fabricate Casus Belli: a Feudal Claim against a Catholic in the first two ages (conquer cost +75%), a Princely Claim in the third (+50%), a Claim against Another Faith in the first three (+25%, no extra antagonism)."
+ setting_reai_claims_of_the_age_ai: "AI Only"
+ setting_reai_claims_of_the_age_ai_desc: "AI countries get the claims of the age; a player's parliament gives the base game's claim (conquer cost +25%)."
+ setting_reai_claims_of_the_age_off: "Off (Vanilla)"
+ setting_reai_claims_of_the_age_off_desc: "Every country's parliament gives the base game's claim (conquer cost +25%)."
+
+# Historical seats: the lobby rule (main_menu/common/game_rules/reai_game_rules.txt)
+# and the two static modifiers (main_menu/common/static_modifiers/REAI_seats_modifiers.txt)
+ rule_reai_historical_seats: "(REAI) Historical Seats"
+ setting_reai_historical_seats_ai: "AI Only"
+ setting_reai_historical_seats_ai_desc: "The historical provincial seats of Europe's great powers and of four Muslim states are [proximity|e] sources of 50, or 60 for a seat that governed a whole former realm, while their state holds them - for AI countries."
+ setting_reai_historical_seats_everyone: "Everyone"
+ setting_reai_historical_seats_everyone_desc: "The same for every country, yours included."
+ setting_reai_historical_seats_off: "Off (Vanilla)"
+ setting_reai_historical_seats_off_desc: "No historical seats, as in the base game."
+ STATIC_MODIFIER_NAME_REAI_seat_50: "Historical Seat"
+ STATIC_MODIFIER_DESC_REAI_seat_50: "In history this was a seat of its state's provincial government. From here the administration reaches the land around it."
+ STATIC_MODIFIER_NAME_REAI_seat_60: "Seat of a Former Realm"
+ STATIC_MODIFIER_DESC_REAI_seat_60: "In history a whole former realm was governed from here for its state. Its administration reaches further than a provincial seat's."
+
+# Child education: the lobby rule (main_menu/common/game_rules/reai_game_rules.txt),
+# read by reai_education_pulse (in_game/common/on_action/REAI_on_actions.txt)
+ rule_reai_child_education: "(REAI) Child Education"
+ setting_reai_child_education_ai: "AI Only"
+ setting_reai_child_education_ai_desc: "AI countries give each child at their court the education its talent fits - Administrative, Diplomatic or Military - and give a child ruler or their heir the Expensive Education, once - unless the child is Gifted or a Prodigy, from whom the game's own AI may take it back. In the base game the AI leaves nearly every child, its heirs included, on Balanced Education."
+ setting_reai_child_education_everyone: "Everyone"
+ setting_reai_child_education_everyone_desc: "The same for AI countries. The children at your own court also get the education their talent fits - each child once at most, and only while it is on Balanced Education. REAI never buys the Expensive Education for you: it stays your choice."
+ setting_reai_child_education_off: "Off (Vanilla)"
+ setting_reai_child_education_off_desc: "The AI chooses its children's education as in the base game."
+
+# Levies of the age (1.3.1): the game rule and its two auto modifiers
+ rule_reai_levies_of_the_age: "(REAI) Levies of the Age"
+ setting_reai_levies_of_the_age_off: "Off (Vanilla)"
+ setting_reai_levies_of_the_age_off_desc: "Land levies stay a fixed share of the population in every age, as in the base game."
+ setting_reai_levies_of_the_age_mild: "Mild"
+ setting_reai_levies_of_the_age_mild_desc: "Land levies shrink 15% an age from the Age of Discovery: -15%, -30% in Reformation, -45% from Absolutism on. Everyone; tribes and hordes exempt."
+ setting_reai_levies_of_the_age_strong: "Strong"
+ setting_reai_levies_of_the_age_strong_desc: "Land levies shrink 25% an age from the Age of Discovery: -25%, -50% in Reformation, -75% from Absolutism on. Everyone; tribes and hordes exempt."
+ AUTO_MODIFIER_NAME_reai_levies_of_the_age_mild: "Levies of the Age"
+ AUTO_MODIFIER_DESC_reai_levies_of_the_age_mild: "Standing armies replace the feudal host: land levies shrink with every age from the Age of Discovery on (REAI game rule, Mild)."
+ AUTO_MODIFIER_NAME_reai_levies_of_the_age_strong: "Levies of the Age"
+ AUTO_MODIFIER_DESC_reai_levies_of_the_age_strong: "Standing armies replace the feudal host: land levies shrink with every age from the Age of Discovery on (REAI game rule, Strong)."
+ setting_reai_levies_of_the_age_historical: "Historical"
+ setting_reai_levies_of_the_age_historical_desc: "Land levies follow the rise of the standing army: -10% in the Renaissance, -25% in Discovery, -40% in Reformation, -60% in Absolutism, -45% in Revolutions (conscription brings the levy back). Everyone; tribes and hordes exempt."
+ AUTO_MODIFIER_NAME_reai_levies_of_the_age_historical: "Levies of the Age"
+ AUTO_MODIFIER_DESC_reai_levies_of_the_age_historical: "The standing army rises and the feudal host fades: land levies follow history, age by age, until conscription brings the mass levy back (REAI game rule, Historical)."
+ rule_reai_fort_limit: "(REAI) Fort Limit"
+ setting_reai_fort_limit_off: "Off (Vanilla)"
+ setting_reai_fort_limit_off_desc: "The base game's fort limit: one fort for every country, one per 10 owned locations, more for ranks, cities and advances."
+ setting_reai_fort_limit_fewer: "Fewer Forts"
+ setting_reai_fort_limit_fewer_desc: "The fort limit that comes from land falls by a quarter: one fort per 13 locations instead of 10. The first fort, ranks, cities and advances still count. Past the limit, fort upkeep rises and Fort Defense falls, as in the base game. Everyone."
+ setting_reai_fort_limit_few: "Few Forts"
+ setting_reai_fort_limit_few_desc: "The fort limit that comes from land falls by half: one fort per 20 locations instead of 10. The first fort, ranks, cities and advances still count. Past the limit, fort upkeep rises and Fort Defense falls, as in the base game. Everyone."
+ AUTO_MODIFIER_NAME_reai_fort_limit_fewer: "Fewer Forts"
+ AUTO_MODIFIER_DESC_reai_fort_limit_fewer: "Fewer walls for the same land: the fort limit from owned locations is a quarter smaller (REAI game rule, Fewer Forts)."
+ AUTO_MODIFIER_NAME_reai_fort_limit_few: "Few Forts"
+ AUTO_MODIFIER_DESC_reai_fort_limit_few: "Fewer walls for the same land: the fort limit from owned locations is half as large (REAI game rule, Few Forts)."
+
+# AI manpower (1.4.4): the game rule and its two auto modifiers
+ rule_reai_ai_manpower: "(REAI) AI Manpower"
+ setting_reai_ai_manpower_off: "Off (Vanilla)"
+ setting_reai_ai_manpower_off_desc: "AI countries get no extra manpower."
+ setting_reai_ai_manpower_25_near: "+25%: Europe to Central Asia"
+ setting_reai_ai_manpower_25_near_desc: "For a harder game. AI countries whose capital lies in Europe, the Middle East, North Africa or Central Asia get +25% monthly [manpower|e]. A country that lives off its levies and has hardly any manpower income, as the steppe hordes do, gains little. AI countries only: your own country never gets it, your AI subjects do."
+ setting_reai_ai_manpower_50_near: "+50%: Europe to Central Asia"
+ setting_reai_ai_manpower_50_near_desc: "For a harder game. AI countries whose capital lies in Europe, the Middle East, North Africa or Central Asia get +50% monthly [manpower|e]. A country that lives off its levies and has hardly any manpower income, as the steppe hordes do, gains little. AI countries only: your own country never gets it, your AI subjects do."
+ setting_reai_ai_manpower_25_world: "+25%: The Whole World"
+ setting_reai_ai_manpower_25_world_desc: "For a harder game. Every AI country in the world gets +25% monthly [manpower|e]. A country that lives off its levies and has hardly any manpower income, as the steppe hordes do, gains little. AI countries only: your own country never gets it, your AI subjects do."
+ setting_reai_ai_manpower_50_world: "+50%: The Whole World"
+ setting_reai_ai_manpower_50_world_desc: "For a harder game. Every AI country in the world gets +50% monthly [manpower|e]. A country that lives off its levies and has hardly any manpower income, as the steppe hordes do, gains little. AI countries only: your own country never gets it, your AI subjects do."
+ AUTO_MODIFIER_NAME_reai_ai_manpower_25: "AI Manpower (REAI)"
+ AUTO_MODIFIER_DESC_reai_ai_manpower_25: "This AI [country|e] gets more [manpower|e] every month (REAI game rule, +25%)."
+ AUTO_MODIFIER_NAME_reai_ai_manpower_50: "AI Manpower (REAI)"
+ AUTO_MODIFIER_DESC_reai_ai_manpower_50: "This AI [country|e] gets more [manpower|e] every month (REAI game rule, +50%)."

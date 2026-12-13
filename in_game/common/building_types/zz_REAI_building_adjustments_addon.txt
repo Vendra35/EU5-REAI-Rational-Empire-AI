@@ -1,0 +1,1020 @@
+﻿# Forts
+# 1.3.2: where and how many forts the AI starts. Vanilla's AI builds past its
+# fort limit (a limit of 40 ending at 60 or 70 forts, the author's campaigns),
+# though every fort over it raises the upkeep (game_concept_fort_limit_desc)
+# and over_fort_limit takes global_defensive -1.0 - 'Fort Defense', how quick
+# a siege goes - per 100% over (auto_modifiers/country.txt:1476-1489). An AI
+# fort in a NEW location (has_fort = no) needs the owner below its limit
+# (used_fort_limit_percentage, the trigger country.txt:1478 reads) and ground
+# worth holding: the terrains that carry a defender value (topography
+# mountains 2, hills, plateau, wetlands 1; vegetation woods, forest, jungle 1:
+# topography/00_default.txt, vegetation/00_default.txt), a town or a city on
+# any ground (a plains country fortifies its towns), or the province capital,
+# so every province keeps one site (of 1337's Poland, France and England 2, 4
+# and 7 provinces had no other). Open farmland and grassland outside a town is
+# closed to it. An upgrade (has_fort = yes) is always allowed and a player is
+# never bound. allow stops new construction only; remove_if is the field that
+# destroys (building_types/readme.txt:23, :29), so no fort is torn down.
+# Vanilla's forts carry no allow (forts.txt), so the field is added; it is
+# written out five times because vanilla puts no scripted trigger in a
+# building's allow. Forms: has_fort (generic_actions/rise_of_the_ottomans.txt:546),
+# topography in a building (common_buildings.txt:296), is_province_capital and
+# owner = { } in a building's allow (manpower_buildings.txt:386-387),
+# location_rank (unique_buildings.txt:4172).
+TRY_INJECT:stockade = {
+	allow = {
+		OR = {
+			owner = { is_ai = no }
+			has_fort = yes
+			AND = {
+				owner = { used_fort_limit_percentage < 1 }
+				OR = {
+					topography = mountains
+					topography = hills
+					topography = plateau
+					topography = wetlands
+					vegetation = woods
+					vegetation = forest
+					vegetation = jungle
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+					is_province_capital = yes
+				}
+			}
+		}
+	}
+}
+
+TRY_INJECT:castle = {
+	important_for_AI = yes
+	allow = {
+		OR = {
+			owner = { is_ai = no }
+			has_fort = yes
+			AND = {
+				owner = { used_fort_limit_percentage < 1 }
+				OR = {
+					topography = mountains
+					topography = hills
+					topography = plateau
+					topography = wetlands
+					vegetation = woods
+					vegetation = forest
+					vegetation = jungle
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+					is_province_capital = yes
+				}
+			}
+		}
+	}
+}
+
+TRY_INJECT:bastion = {
+	allow = {
+		OR = {
+			owner = { is_ai = no }
+			has_fort = yes
+			AND = {
+				owner = { used_fort_limit_percentage < 1 }
+				OR = {
+					topography = mountains
+					topography = hills
+					topography = plateau
+					topography = wetlands
+					vegetation = woods
+					vegetation = forest
+					vegetation = jungle
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+					is_province_capital = yes
+				}
+			}
+		}
+	}
+}
+
+TRY_INJECT:star_fort = {
+	allow = {
+		OR = {
+			owner = { is_ai = no }
+			has_fort = yes
+			AND = {
+				owner = { used_fort_limit_percentage < 1 }
+				OR = {
+					topography = mountains
+					topography = hills
+					topography = plateau
+					topography = wetlands
+					vegetation = woods
+					vegetation = forest
+					vegetation = jungle
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+					is_province_capital = yes
+				}
+			}
+		}
+	}
+}
+
+TRY_INJECT:fortress = {
+	allow = {
+		OR = {
+			owner = { is_ai = no }
+			has_fort = yes
+			AND = {
+				owner = { used_fort_limit_percentage < 1 }
+				OR = {
+					topography = mountains
+					topography = hills
+					topography = plateau
+					topography = wetlands
+					vegetation = woods
+					vegetation = forest
+					vegetation = jungle
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+					is_province_capital = yes
+				}
+			}
+		}
+	}
+}
+
+# University
+TRY_INJECT:university = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:royal_court = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:house_of_parliament = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:war_college = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:tax_assessor = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:supreme_court = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:royal_garden = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:bridge_infrastructure = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:pound_lock_canal_infrastructure = {
+	important_for_AI = yes
+	forbidden_for_estates = no
+}
+
+TRY_INJECT:mercury_patio = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:tar_kiln = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+# Horse breeders vanilada allow içinde var ondan inject yapamktan vazgeçtim Replacede yapmıyorum diğer modlarla çakışmamassı için.
+# TRY_INJECT:horse_breeders = {
+# 	allow = {
+# 		# ... (vanilla şartları varsa burada kalsın) ...
+# 		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+# 		OR = {
+# 			owner = {
+# 				is_ai = no
+# 			}
+# 			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+# 			AND = {
+# 				# Toprağın sahibi AI ise.
+# 				owner = {
+# 					is_ai = yes
+# 				}
+# 				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+# 				local_control >= 0.25
+# 			}
+# 		}
+# 	}
+# }
+TRY_INJECT:lumber_mill = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:fiber_crops_farm = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:irrigation_systems = {
+	forbidden_for_estates = no
+}
+
+TRY_INJECT:fruit_orchard = {
+	forbidden_for_estates = no
+}
+
+# Capital Manpower Buildings
+TRY_INJECT:sergeantry = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:city_guard = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+# Rural Manpower Buildings
+TRY_INJECT:training_fields = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:regimental_camp = {
+	important_for_AI = yes
+}
+
+# Urban Manpower Buildings
+TRY_INJECT:barracks = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:conscription_center = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:brewery = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:scriptorium = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:printing_press_shop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:cannon_maker = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:cloth_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:cloth_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:dyes_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:fine_cloth_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:fine_cloth_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:gun_smith = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:guns_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:furniture_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:furniture_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:glass_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:glass_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:tannery = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:tanning_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:naval_supplies_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:distillers_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:distillers_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:pottery_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:paper_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:paper_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:winery = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:tools_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:tools_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:weapon_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:weapon_workshop = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %30'dan büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.3
+			}
+		}
+	}
+}
+
+TRY_INJECT:saltpeter_guild = {
+	allow = {
+		# ... (vanilla şartları varsa burada kalsın) ...
+		# REAI KISITLAMASI: AI ise kontrol %25'den büyük olmalı
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			# Toprağın sahibi oyuncu ise kuralı es geç (özgürce hata yapabilir)
+			AND = {
+				# Toprağın sahibi AI ise.
+				owner = {
+					is_ai = yes
+				}
+				# Zaten toprak scope'undayız, doğrudan kontrol değerine bakabiliriz.
+				local_control >= 0.25
+			}
+		}
+	}
+}
+
+TRY_INJECT:sheep_farms = {
+	forbidden_for_estates = no
+}
+
+TRY_INJECT:fishing_village = {
+	forbidden_for_estates = no
+}
+
+TRY_INJECT:farming_village = {
+	forbidden_for_estates = no
+}
+
+TRY_INJECT:forest_village = {
+	forbidden_for_estates = no
+}
+
+TRY_INJECT:temple = {
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+}
+
+TRY_INJECT:hospital = {
+	modifier = {
+		local_disease_resistance = 0.1
+		local_population_growth = 0.001
+	}
+}
+
+TRY_INJECT:granary = {
+	forbidden_for_estates = no
+}
+
+# Trade and markets. Vanilla marks ten buildings important_for_AI and every one
+# of them is military or governmental; nothing in trade_buildings.txt,
+# market_buildings.txt or port_buildings.txt carries any AI field, so the AI
+# searches hardest for barracks and least for the buildings that carry
+# local_market_access, local_merchant_power and local_trades_per_burgher.
+# The flag costs AI performance and changes no value, so this is a short list:
+# the base of the chain, its top, the two coastal ones and the warehouse.
+TRY_INJECT:marketplace = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:commerce_center = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:port_authority = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:wharf = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:market_warehouse = {
+	important_for_AI = yes
+}
+
+# The sailor buildings (2026-09-27). Vanilla marks none of them important: the
+# dock line (dock 0.016, dry_dock 0.032, shipyard 0.064, grand_shipyard 0.125,
+# naval_base 0.2 local_sailors, port_buildings.txt, each obsoleting the one
+# before) and the capital's admiralty (0.2, capital_buildings.txt). The wharf
+# and the port authority above are trade buildings (0.001 and no sailors).
+# An AI England of 1450 held 1,650 sailors at most - four cogs' crews a
+# year - so the ships REAI has the naval powers research and AAMO lay down
+# need the pools these build. AAMO builds the dock line for the 23 naval
+# powers itself; this flag is for every AI.
+
+TRY_INJECT:dock = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:dry_dock = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:shipyard = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:grand_shipyard = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:naval_base = {
+	important_for_AI = yes
+}
+
+TRY_INJECT:admiralty = {
+	important_for_AI = yes
+}

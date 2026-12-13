@@ -1,0 +1,11 @@
+﻿{
+	"name":	"REAI: Rational Empire AI",
+	"id":	"Economy REAI: Rational Empire AI REAI AI Balance War Diplomacy ",
+	"version":	"1.4.4",
+	"supported_game_version":	"1.4.*",
+	"short_description":	"The vanilla AI builds in provinces it barely controls, keeps reforms it outgrew an age ago, fights with peasant levies and grabs land wherever it can reach. REAI (Rational Empire AI) makes it play more like a careful player.\n\nNo free money, manpower or population (unless you turn on the AI Manpower rule): REAI changes how the AI decides - over a hundred settings and a few scripts.",
+	"tags":	["Balance", "Diplomacy", "Fixes", "Gameplay", "Government and Estates", "Historical", "Military", "Trade and Economics"],
+	"relationships":	[],
+	"game_custom_data":	{
+}
+}

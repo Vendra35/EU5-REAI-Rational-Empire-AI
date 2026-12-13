@@ -1,0 +1,740 @@
+﻿# REAI: the AI researches its army.
+#
+# Vanilla gives none of the generic unit advances an ai_weight, so the AI
+# researched them late or not at all: a player saw France reach 1524 with
+# training fields and supply lines but not the unit advances, going for New
+# World advances instead. Every block below is a TRY_INJECT into an advance
+# that has no ai_weight of its own in vanilla 1.3.11 (checked when this file
+# was generated), so nothing is duplicated.
+#
+# armory_advance is left alone: vanilla already weights it (add = 2000),
+# as it does training_fields_advance (add = 500) - which is why the AI took
+# training fields and not the units.
+#
+# The Prussian Destiny injects ai_weight into barracks, men-at-arms,
+# pikemen, musketeers and fusiliers too; with both mods loaded those
+# advances carry two blocks. How two ai_weight blocks resolve is not
+# measured yet (docs/NEXT-WORK.md).
+
+# Barracks - what AAMO builds from the Reformation on
+
+TRY_INJECT:barracks_advance = {
+	ai_weight = {
+		add = 400
+	}
+}
+
+# Handgonners - the one generic unit advance vanilla keeps in
+# 1_building_unlocks.txt (after gun_smith_advance, which vanilla weights 1000)
+
+TRY_INJECT:unlock_handgonners_advance = {	# age_2_renaissance, a_handgonners
+	ai_weight = {
+		add = 400
+	}
+}
+
+# Units (2_army_unlocks.txt), in vanilla's order
+
+TRY_INJECT:unlock_footmen_advance = {	# age_1_traditions, a_footmen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_archers_advance = {	# age_1_traditions, a_archers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_men_at_arms_advance = {	# age_2_renaissance, a_men_at_arms
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_crossbowmen_advance = {	# age_2_renaissance, a_crossbowmen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_reformed_crusader_knights_advance = {	# age_2_renaissance, a_late_crusader_knights, a_order_knights, a_order_knights_2
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_halberdiers_advance = {	# age_3_discovery, a_halberdiers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_early_arquebusiers_advance = {	# age_3_discovery, a_early_arquebusiers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_arquebusiers_advance = {	# age_4_reformation, a_arquebusiers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_pikemen_advance = {	# age_4_reformation, a_pikemen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_hunters_advance = {	# age_5_absolutism, a_hunters
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_musketeers_advance = {	# age_5_absolutism, a_musketeers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_sharpshooters_advance = {	# age_6_revolutions, a_sharpshooters
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_fusiliers_advance = {	# age_6_revolutions, a_fusiliers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_grenadiers_advance = {	# age_6_revolutions, a_grenadiers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_horsemen_advance = {	# age_1_traditions, a_horsemen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_armored_horsemen_advance = {	# age_1_traditions, a_armored_horsemen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_cavalry_advance = {	# age_2_renaissance, a_cavalrymen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_heavy_cavalry_advance = {	# age_2_renaissance, a_heavy_cavalrymen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_lancers_advance = {	# age_3_discovery, a_lancers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_light_lancers_advance = {	# age_3_discovery, a_light_lancers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_pistoleers_advance = {	# age_4_reformation, a_pistoleers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_heavy_lancers_advance = {	# age_4_reformation, a_heavy_lancers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_hussars_advance = {	# age_5_absolutism, a_hussars
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_gallop_cavalry_advance = {	# age_5_absolutism, a_gallop_cavalry
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_light_dragoons_advance = {	# age_6_revolutions, a_light_dragoons
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_cuirassiers_advance = {	# age_6_revolutions, a_cuirassiers
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_houfnice_advance = {	# age_2_renaissance, a_houfnice
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_falconet_advance = {	# age_3_discovery, a_falconet
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_chambered_cannon_advance = {	# age_4_reformation, a_chambered_cannon
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_royal_mortar_advance = {	# age_5_absolutism, a_royal_mortar
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_flying_battery_advance = {	# age_6_revolutions, a_flying_battery
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_supply_carts = {	# age_2_renaissance, a_supply_carts
+	ai_weight = {
+		add = 200
+	}
+}
+
+TRY_INJECT:unlock_supply_convoy = {	# age_3_discovery, a_supply_convoy
+	ai_weight = {
+		add = 200
+	}
+}
+
+TRY_INJECT:unlock_baggage_train = {	# age_4_reformation, a_baggage_train
+	ai_weight = {
+		add = 200
+	}
+}
+
+TRY_INJECT:unlock_wagon_train = {	# age_5_absolutism, a_wagon_train
+	ai_weight = {
+		add = 200
+	}
+}
+
+TRY_INJECT:unlock_logistics_corps = {	# age_6_revolutions, a_logistics_corps
+	ai_weight = {
+		add = 200
+	}
+}
+
+# Levies (2026-09-26). Vanilla weights none of these either, and a player saw
+# France and Bohemia at plated knights in 1590 and Ruthenia at peasant levies in
+# 1605 while the regular advances above were in: the 400s above pulled the AI's
+# research away from the levy advances left at zero. Same weight, same shape.
+# The six from government_monarchy.txt are seen by monarchies only.
+
+TRY_INJECT:unlock_feudal_levy_advance = {	# age_1_traditions, levy_a_feudal_levy
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_peasant_levy_advance = {	# age_2_renaissance, levy_a_peasant_levy
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_matchlock_levy = {	# age_3_discovery, levy_a_matchlock_levy
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:unlock_flintlock_levy = {	# age_4_reformation, levy_a_flintlock_levy
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:militiamen_advance = {	# age_5_absolutism, levy_a_militiamen
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:conscription_advance = {	# age_6_revolutions, levy_conscripts
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:noble_knights = {	# age_1_traditions, levy_mailed_knights - monarchies only
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:aristocracy = {	# age_2_renaissance, levy_plated_knights - monarchies only
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:military_traditions = {	# age_3_discovery, levy_cavaliers - monarchies only
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:noble_officers = {	# age_4_reformation, levy_late_cavaliers - monarchies only
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:noble_resilience = {	# age_5_absolutism, levy_provincial_cavalry - monarchies only
+	ai_weight = {
+		add = 400
+	}
+}
+
+TRY_INJECT:international_nobility = {	# age_6_revolutions, levy_gendarmerie - monarchies only
+	ai_weight = {
+		add = 400
+	}
+}
+
+# Ships (2026-09-27), for the naval powers only. Vanilla weights none of
+# the 34 ship advances (2_ship_unlocks.txt) and REAI weighted the land units
+# alone, so an AI England's transports stayed the first age's. The 21
+# generic ship advances below (the 13 culture-gated ones keep their own
+# gates) get 400 for the first rank and 250 for the second, the lists in
+# scripted_triggers/REAI_naval_triggers.txt, and only while the country
+# has ports - vanilla's own gate on eight advance weights (has_ports =
+# yes; the if/limit shape: 0_age_of_discovery.txt:541-551). A weight
+# researches newer ship types; the number of ships is the AI's budget and
+# vanilla's expected navy size, untouched here.
+
+TRY_INJECT:unlock_cog_advance = {	# age_1_traditions, n_cog - transport
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_barque_advance = {	# age_2_renaissance, n_barque
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_early_carrack_advance = {	# age_2_renaissance, n_early_carrack
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_hulk_advance = {	# age_2_renaissance, n_hulk - transport
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_m_galley_advance = {	# age_2_renaissance, n_mediterrannean_galley
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_caravel_advance = {	# age_3_discovery, n_caravel
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_carrack_advance = {	# age_3_discovery, n_carrack
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_flute_advance = {	# age_3_discovery, n_flute - transport
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_war_galley_advance = {	# age_3_discovery, n_war_galley
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_brig_advance = {	# age_4_reformation, n_brig
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_galleon_advance = {	# age_4_reformation, n_galleon
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_pinnace_advance = {	# age_4_reformation, n_pinnace
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_frigate_advance = {	# age_5_absolutism, n_frigate
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_merchantman_advance = {	# age_5_absolutism, n_merchantman - transport
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_twodecker_advance = {	# age_5_absolutism, n_twodecker
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_xebec_advance = {	# age_5_absolutism, n_xebec
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_bomb_ketch = {	# age_6_revolutions, n_bomb_ketch
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_eastindiaman_advance = {	# age_6_revolutions, n_eastindiaman - transport
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_heavy_frigate_advance = {	# age_6_revolutions, n_heavy_frigate
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_ship_of_the_line_advance = {	# age_6_revolutions, n_ship_of_the_line
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}
+
+TRY_INJECT:unlock_threedecker_advance = {	# age_6_revolutions, n_threedecker
+	ai_weight = {
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_first_rank_trigger = yes
+			}
+			add = 400
+		}
+		if = {
+			limit = {
+				has_ports = yes
+				reai_naval_power_second_rank_trigger = yes
+			}
+			add = 250
+		}
+	}
+}

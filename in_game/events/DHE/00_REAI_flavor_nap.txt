@@ -1,0 +1,80 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_nap.280: option b - the Kingdom of the Two Sicilies was ruled from Naples.
+#   It fires from on_nation_changing, not as a dynamic historical event, so the
+#   Historical AI rule does not steer it; ai_will_select does: Naples 100, stay 1,
+#   Palermo 0. Formed by Naples (option b hidden) -> it stays in Naples; formed
+#   from Palermo -> it moves to Naples.
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_nap.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option and ai_will_select lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_nap
+
+flavor_nap.280 = { #The Two Sicilies Reunited
+	type = country_event
+
+	title = flavor_nap.280.title
+	desc = flavor_nap.280.desc
+	outcome = neutral
+
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = TWS
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = flavor_nap.280.a
+		ai_will_select = { value = 0 }
+		trigger = {
+			NOT = { capital = location:palermo }
+			any_owned_location = { this = location:palermo }
+		}
+		set_capital = location:palermo
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_legitimacy = legitimacy_severe_bonus
+		add_prestige = prestige_extreme_bonus
+
+	}
+
+	option = {
+		name = flavor_nap.280.b
+		historical_option = yes
+		ai_will_select = { value = 100 }
+		trigger = {
+			NOT = { capital = location:naples }
+			any_owned_location = { this = location:naples }
+		}
+		set_capital = location:naples
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_legitimacy = legitimacy_severe_bonus
+		add_prestige = prestige_extreme_bonus
+	}
+
+	option = {
+		name = flavor_nap.280.c
+		ai_will_select = { value = 1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_legitimacy = legitimacy_severe_bonus
+		add_prestige = prestige_extreme_bonus
+	}
+}

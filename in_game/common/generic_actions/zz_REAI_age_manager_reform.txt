@@ -1,0 +1,1774 @@
+﻿############### Rational Economy AI - Unique Reform Management (any age) ###############
+reai_unique_reform_manager = {
+	type = owncountry
+	# AI-only: no message, and no 'Failed to find message type' line at load
+	show_message = no
+	# Every reform below also carries vanilla's own age and government fields,
+	# which is_allowed_for and is_implementable_in do not read (KB
+	# scope.is-allowed-for-skips-a-reforms-age-and-government): without them Sudebnik (age 3)
+	# reached Russian AIs in the first weeks of a campaign. Event 8 repeats the
+	# same gates; tools/check_reforms.py holds the two to vanilla and to each other.
+	potential = {
+		scope:actor = {
+			is_ai = yes
+			# ÇAĞ ŞARTI YOK! Ülke alabildiği an alsın.
+			OR = {
+				# --- RUSYA / MUSCOVY ---
+				AND = {
+					NOT = {
+						has_reform = government_reform:sudebnik
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_reform:sudebnik = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:oprichnina
+					}
+					current_age_or_later = { age = age_4_reformation }
+					government_reform:oprichnina = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:prikazi_reform
+					}
+					current_age_or_later = { age = age_2_renaissance }
+					government_reform:prikazi_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:razriadnyi_reform
+					}
+					current_age_or_later = { age = age_2_renaissance }
+					government_reform:razriadnyi_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:state_controlled_church
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_reform:state_controlled_church = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:byzantine_court_ceremonies_reform
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_reform:byzantine_court_ceremonies_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:chosen_rada_reform
+					}
+					current_age_or_later = { age = age_4_reformation }
+					NOT = { dynamic_historical_event_fired = flavor_rus.35 }
+					government_reform:chosen_rada_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:collegium_reform
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_reform:collegium_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:russian_absolutism
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_reform:russian_absolutism = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# --- OSMANLI ---
+				AND = {
+					NOT = {
+						has_reform = government_reform:enderun_interior_service
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_reform:enderun_interior_service = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:ottoman_imperial_harem
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_reform:ottoman_imperial_harem = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:ottoman_eunuch_viziers
+					}
+					current_age_or_later = { age = age_4_reformation }
+					government_reform:ottoman_eunuch_viziers = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:sekban_system
+					}
+					current_age_or_later = { age = age_4_reformation }
+					government_reform:sekban_system = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:legacy_of_osman
+					}
+					government_reform:legacy_of_osman = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# --- FRANSA ---
+				AND = {
+					NOT = {
+						has_reform = government_reform:gabelle
+					}
+					government_reform:gabelle = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:fra_code_louis
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_reform:fra_code_louis = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:french_centralized_monarchy
+					}
+					current_age_or_later = { age = age_2_renaissance }
+					government_reform:french_centralized_monarchy = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# --- CASTILE / SPAIN ---
+				AND = {
+					NOT = {
+						has_reform = government_reform:casa_de_contratacion
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_type = government_type:monarchy
+					government_reform:casa_de_contratacion = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:system_of_councils_reform
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_type = government_type:monarchy
+					government_reform:system_of_councils_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:royal_factories_reform
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_type = government_type:monarchy
+					government_reform:royal_factories_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:royal_council_of_castile
+					}
+					current_age_or_later = { age = age_3_discovery }
+					government_type = government_type:monarchy
+					government_reform:royal_council_of_castile = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:nueva_planta
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_type = government_type:monarchy
+					government_reform:nueva_planta = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:intendancy_system
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_type = government_type:monarchy
+					government_reform:intendancy_system = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# --- AUSTRIA ---
+				AND = {
+					NOT = {
+						has_reform = government_reform:libertas_affectandi
+					}
+					government_reform:libertas_affectandi = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:austrian_archduchy_reform
+					}
+					current_age_or_later = { age = age_2_renaissance }
+					government_type = government_type:monarchy
+					government_reform:austrian_archduchy_reform = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:hab_geheimer_rat
+					}
+					current_age_or_later = { age = age_5_absolutism }
+					government_reform:hab_geheimer_rat = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# --- NAPLES ---
+				AND = {
+					NOT = {
+						has_reform = government_reform:serene_republic_of_naples
+					}
+					government_type = government_type:republic
+					government_reform:serene_republic_of_naples = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+			}
+		}
+	}
+	# ÖNEMLİ: Jeneriklerden (48 ay) daha sık (12 ay) kontrol ettiriyoruz ki önceliği kapsın.
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	ai_will_do = {
+		value = 2000		# Devasa öncelik puanı
+	}
+	effect = {
+		scope:actor = {
+			# Slot yoksa gereksizleri sil (Aynı silme listen burada da olacak)
+			if = {
+				limit = {
+					num_open_reform_slots = 0
+				}
+				# Age 3-4 Useless Reforms
+				if = {
+					limit = {
+						has_reform = government_reform:policy_of_calculated_delay
+					}
+					remove_reform = government_reform:policy_of_calculated_delay
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:the_espionage_act
+					}
+					remove_reform = government_reform:the_espionage_act
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:the_loyalty_act
+					}
+					remove_reform = government_reform:the_loyalty_act
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:diplomatic_consolidation_act
+					}
+					remove_reform = government_reform:diplomatic_consolidation_act
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:cultural_recognition_act
+					}
+					remove_reform = government_reform:cultural_recognition_act
+				}
+				# YEDEK: Age 1-3 Useless Reforms
+				else_if = {
+					limit = {
+						has_reform = government_reform:trade_office_network
+					}
+					remove_reform = government_reform:trade_office_network
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:colonial_expansion
+					}
+					remove_reform = government_reform:colonial_expansion
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:religious_tolerance
+					}
+					remove_reform = government_reform:religious_tolerance
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:diplomatic_traditions
+					}
+					remove_reform = government_reform:diplomatic_traditions
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:enforce_religious_adherence
+					}
+					remove_reform = government_reform:enforce_religious_adherence
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:plutocratic_ethos
+					}
+					remove_reform = government_reform:plutocratic_ethos
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:garrison_system
+					}
+					remove_reform = government_reform:garrison_system
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:vassal_obligation_act
+					}
+					remove_reform = government_reform:vassal_obligation_act
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:feudal_nobility
+					}
+					remove_reform = government_reform:feudal_nobility
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:of_noble_bearing
+					}
+					remove_reform = government_reform:of_noble_bearing
+				}
+				# Theocracy, Autocracy and Age 1-4 Useless Reform Remover (feudal_theocracy and autocracy carry no age).
+				else_if = {
+					limit = {
+						has_reform = government_reform:feudal_theocracy
+					}
+					remove_reform = government_reform:feudal_theocracy
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:religious_laws_enforced
+					}
+					remove_reform = government_reform:religious_laws_enforced
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:mercenary_registration_act
+					}
+					remove_reform = government_reform:mercenary_registration_act
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:multilingual_diplomats
+					}
+					remove_reform = government_reform:multilingual_diplomats
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:agricultural_cultivation
+					}
+					remove_reform = government_reform:agricultural_cultivation
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:local_army_organization
+					}
+					remove_reform = government_reform:local_army_organization
+				}
+				else_if = {
+					limit = {
+						has_reform = government_reform:autocracy
+					}
+					remove_reform = government_reform:autocracy
+				}
+			}
+			# Slot açıldıysa (veya zaten varsa) Özel Reformu Anında Ekle
+			if = {
+				limit = {
+					num_open_reform_slots >= 1
+				}
+				trigger_event_silently = {
+					id = reai_age_manager_events.8
+					days = 15
+				}
+			}
+		}
+	}
+}
+
+# Bu aksiyon AI'ýn Age 2 reformlarýný senin hiyerarþine göre (1. Decree, 2. Council) zorla seçmesini saðlar.
+reai_age2_reform_fixer = {
+	type = owncountry
+	# AI-only: no message, and no 'Failed to find message type' line at load
+	show_message = no
+	# Sadece AI ve Age 2'deki ülkeler için çalýþýr
+	# Monarchy-only reforms (government = monarchy in vanilla) are asked for with
+	# government_type: is_allowed_for does not read the field (KB
+	# scope.is-allowed-for-skips-a-reforms-age-and-government).
+	potential = {
+		scope:actor = {
+			is_ai = yes
+			current_age = age_2_renaissance
+			# Eðer hiyerarþideki temel reformlar yoksa ve ÜLKE BUNLARI ALABÝLÝYORSA tetiklenir
+			OR = {
+				AND = {
+					NOT = {
+						has_reform = government_reform:royal_decree
+					}
+					government_type = government_type:monarchy
+					government_reform:royal_decree = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:privy_council
+					}
+					government_type = government_type:monarchy
+					government_reform:privy_council = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# ADIM 3 needs its own way in: once Royal Decree and Privy Council are
+				# settled the two branches above are false, and step 3 (Local Army
+				# Organization) could never run. Steps 1-2 stay idle in this case.
+				AND = {
+					NOT = {
+						has_reform = government_reform:local_army_organization
+					}
+					government_reform:local_army_organization = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+					num_open_reform_slots >= 1
+				}
+			}
+		}
+	}
+	# AI her 48 ayda bir kontrol eder
+	ai_tick = monthly
+	ai_tick_frequency = 48
+	ai_will_do = {
+		value = 100
+	}
+	effect = {
+		scope:actor = {
+			# ADIM 1: Royal Decree (Mutlak Öncelik)
+			if = {
+				limit = {
+					NOT = {
+						has_reform = government_reform:royal_decree
+					}
+					government_type = government_type:monarchy
+					government_reform:royal_decree = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# Age 1 ve Age 2 için: Slot doluysa bir reformu silip yer açar
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					# Age 1 Common Useless Reform Remover.
+					if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					# Age 2 Common Useless Reform Remover.
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					# Age 1 Monarchy Useless Reform Remover.
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					# Age 2 Monarchy Useless Reform Remover.
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy and Age 1 Useless Reform Remover (feudal_theocracy carries no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					# else_if = {
+					# 	limit = {
+					# 		has_reform = government_reform:local_army_organization
+					# 	}
+					# 	remove_reform = government_reform:local_army_organization
+					# }
+					# else_if = {
+					# 	limit = {
+					# 		has_reform = government_reform:autocracy
+					# 	}
+					# 	remove_reform = government_reform:autocracy
+					# }
+				}
+				# Eðer üsste reform silemediyse ve slot hala doluysa reformu eklemesin diye bunu koydum.
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# government_reform:royal_decree = {
+						# 	is_allowed_for = scope:actor
+						# 	is_implementable_in = scope:actor
+						# }
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.5
+						days = 15
+					}
+				}
+			}
+			# ADIM 2: Privy Council (Royal Decree zaten varsa veya ALAMIYORSA ve Privy yoksa)
+			if = {
+				limit = {
+					OR = {
+						has_reform = government_reform:royal_decree
+						NAND = {
+							government_type = government_type:monarchy
+							government_reform:royal_decree = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+						}
+					}
+					NOT = {
+						has_reform = government_reform:privy_council
+					}
+					government_type = government_type:monarchy
+					government_reform:privy_council = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				# Eðer 2. adým için yer kalmadýysa jenerik reformlarý silip yer açalým
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					# Age 1 / 2 useless reform remover for Privy Council
+					if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy and Age 1 Useless Reform Remover (feudal_theocracy carries no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					# else_if = {
+					# 	limit = {
+					# 		has_reform = government_reform:local_army_organization
+					# 	}
+					# 	remove_reform = government_reform:local_army_organization
+					# }
+					# else_if = {
+					# 	limit = {
+					# 		has_reform = government_reform:autocracy
+					# 	}
+					# 	remove_reform = government_reform:autocracy
+					# }
+				}
+				# Yer açýldýysa (veya zaten varsa) Privy Council ekle
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# government_reform:privy_council = {
+						# 	is_allowed_for = scope:actor
+						# 	is_implementable_in = scope:actor
+						# }
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.6
+						days = 15
+					}
+				}
+			}
+			# ADIM 3: Local Army Organization (Tertiery Priority - Sadece ilk 2 si varsa/yoksa ve boþ slot kalmýþsa aldýr)
+			if = {
+				limit = {
+					OR = {
+						has_reform = government_reform:royal_decree
+						NAND = {
+							government_type = government_type:monarchy
+							government_reform:royal_decree = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+						}
+					}
+					OR = {
+						has_reform = government_reform:privy_council
+						NAND = {
+							government_type = government_type:monarchy
+							government_reform:privy_council = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+						}
+					}
+					NOT = {
+						has_reform = government_reform:local_army_organization
+					}
+					government_reform:local_army_organization = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+					num_open_reform_slots >= 1
+				}
+				add_reform = government_reform:local_army_organization
+			}
+		}
+	}
+}
+
+################ Rational Economy AI - Age 3 and 4 Reform Management ###############
+# Bu aksiyon AI'ýn Age 3 ve Age 4 reformlarýný hiyerarþinize göre seçmesini saðlar.
+# Age 3 Odaklarý: Crown Estate Power (Universal Serfdom) ve Tax Efficiency (Court of Wards).
+# Age 4 Odaklarý: Üretim ve Vergi (Statute of Monopolies; eksikse Privy Council ve Court of Wards).
+reai_age3_reform_fixer = {
+	type = owncountry
+	# AI-only: no message, and no 'Failed to find message type' line at load
+	show_message = no
+	# Monarchy-only reforms (government = monarchy in vanilla) are asked for with
+	# government_type: is_allowed_for does not read the field (KB
+	# scope.is-allowed-for-skips-a-reforms-age-and-government).
+	potential = {
+		scope:actor = {
+			is_ai = yes
+			OR = {
+				current_age = age_3_discovery
+				current_age = age_4_reformation
+			}
+			# Republic veya baska bir hukumet tipi demeden, direkt hedef reformu
+			# "is_allowed_for" ve "is_implementable_in" uzerinden checkliyoruz:
+			OR = {
+				AND = {
+					NOT = {
+						has_reform = government_reform:universal_serfdom
+					}
+					government_reform:universal_serfdom = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:universal_serfdom = {
+						is_implementable_in = scope:actor
+					}
+					# AI'ın serfdom tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+					societal_value:serfdom_vs_free_subjects < -50
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:the_court_of_wards_and_liveries
+					}
+					government_type = government_type:monarchy
+					government_reform:the_court_of_wards_and_liveries = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:the_court_of_wards_and_liveries = {
+						is_implementable_in = scope:actor
+					}
+				}
+				# ADIM 3 needs its own way in: once Serfdom and Court of Wards are
+				# settled the branches above are false, and step 3 (Royal Commission
+				# Act) could never run. Steps 1-2 stay idle in this case.
+				AND = {
+					NOT = {
+						has_reform = government_reform:royal_commission_act
+					}
+					government_type = government_type:monarchy
+					government_reform:royal_commission_act = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+					num_open_reform_slots >= 1
+				}
+			}
+		}
+	}
+	ai_tick = monthly
+	ai_tick_frequency = 48
+	ai_will_do = {
+		value = 100
+	}
+	effect = {
+		scope:actor = {
+			# ADIM 1: Universal Serfdom (Common - Crown Estate Power %33)
+			if = {
+				limit = {
+					NOT = {
+						has_reform = government_reform:universal_serfdom
+					}
+					government_reform:universal_serfdom = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:universal_serfdom = {
+						is_implementable_in = scope:actor
+					}
+					# AI'ın serfdom tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+					societal_value:serfdom_vs_free_subjects < -50
+				}
+				# Slot açmak için jenerik / önemsiz reformlarý siliyoruz (Age 3)
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					# Useless Age 3 reforms to remove
+					if = {
+						limit = {
+							has_reform = government_reform:the_espionage_act
+						}
+						remove_reform = government_reform:the_espionage_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:mercenary_registration_act
+						}
+						remove_reform = government_reform:mercenary_registration_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:multilingual_diplomats
+						}
+						remove_reform = government_reform:multilingual_diplomats
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:colonial_expansion
+						}
+						remove_reform = government_reform:colonial_expansion
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:vassal_obligation_act
+						}
+						remove_reform = government_reform:vassal_obligation_act
+					}
+					# YEDEK: Age 1 ve Age 2 Useless Reforms
+					else_if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy, Autocracy and Age 1-2 Useless Reform Remover (feudal_theocracy and autocracy carry no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:local_army_organization
+						}
+						remove_reform = government_reform:local_army_organization
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:autocracy
+						}
+						remove_reform = government_reform:autocracy
+					}
+				}
+				# Ekle
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# AI'ın serfdom tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+						societal_value:serfdom_vs_free_subjects < -50
+						# government_reform:universal_serfdom = {
+						# 	is_allowed_for = scope:actor
+						# 	is_implementable_in = scope:actor
+						# }
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.3
+						days = 15
+					}
+				}
+			}
+			# ADIM 2: The Court of Wards and Liveries (Monarchy - Tax Income Eff)
+			if = {
+				limit = {
+					OR = {
+						has_reform = government_reform:universal_serfdom
+						# NAND, not NOT: 'not (allowed and past -50)'. A NOT with two
+						# children reads as NOR in vanilla (parliament.txt:13).
+						NAND = {
+							government_reform:universal_serfdom = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+							# AI'ın serfdom tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+							societal_value:serfdom_vs_free_subjects < -50
+						}
+					}
+					NOT = {
+						has_reform = government_reform:the_court_of_wards_and_liveries
+					}
+					government_type = government_type:monarchy
+					government_reform:the_court_of_wards_and_liveries = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					# Remove useless again
+					if = {
+						limit = {
+							has_reform = government_reform:the_espionage_act
+						}
+						remove_reform = government_reform:the_espionage_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:mercenary_registration_act
+						}
+						remove_reform = government_reform:mercenary_registration_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:multilingual_diplomats
+						}
+						remove_reform = government_reform:multilingual_diplomats
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:colonial_expansion
+						}
+						remove_reform = government_reform:colonial_expansion
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:vassal_obligation_act
+						}
+						remove_reform = government_reform:vassal_obligation_act
+					}
+					# YEDEK: Age 1 ve Age 2 Useless Reforms
+					else_if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy, Autocracy and Age 1-2 Useless Reform Remover (feudal_theocracy and autocracy carry no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:local_army_organization
+						}
+						remove_reform = government_reform:local_army_organization
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:autocracy
+						}
+						remove_reform = government_reform:autocracy
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# government_reform:the_court_of_wards_and_liveries = {
+						# 	is_allowed_for = scope:actor
+						# 	is_implementable_in = scope:actor
+						# }
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.4
+						days = 15
+					}
+				}
+			}
+			# ADIM 3: Royal Commission Act (Monarchy - Cabinet Eff & Centralization) - Tertiery
+			if = {
+				limit = {
+					# Serfdom settled: taken, or not wanted (the same test as step 2).
+					# The NOT was missing, so step 3 took the slot step 1 had just freed
+					# for Universal Serfdom.
+					OR = {
+						has_reform = government_reform:universal_serfdom
+						NAND = {
+							government_reform:universal_serfdom = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+							societal_value:serfdom_vs_free_subjects < -50
+						}
+					}
+					OR = {
+						has_reform = government_reform:the_court_of_wards_and_liveries
+						NAND = {
+							government_type = government_type:monarchy
+							government_reform:the_court_of_wards_and_liveries = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+						}
+					}
+					NOT = {
+						has_reform = government_reform:royal_commission_act
+					}
+					government_type = government_type:monarchy
+					government_reform:royal_commission_act = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+					num_open_reform_slots >= 1
+				}
+				add_reform = government_reform:royal_commission_act
+			}
+		}
+	}
+}
+
+############## Age 4 Reform Fixer (Statute of Monopolies, Privy Council ve Court of Wards eklemeye çalýþýr, eðer slot yoksa gereksiz reformlarý siler) ###############
+reai_age4_reform_fixer = {
+	type = owncountry
+	# AI-only: no message, and no 'Failed to find message type' line at load
+	show_message = no
+	# Monarchy-only reforms (government = monarchy in vanilla) are asked for with
+	# government_type: is_allowed_for does not read the field (KB
+	# scope.is-allowed-for-skips-a-reforms-age-and-government).
+	potential = {
+		scope:actor = {
+			is_ai = yes
+			current_age = age_4_reformation
+			OR = {
+				AND = {
+					NOT = {
+						has_reform = government_reform:statute_of_monopolies
+					}
+					government_reform:statute_of_monopolies = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:statute_of_monopolies = {
+						is_implementable_in = scope:actor
+					}
+					# # AI'ın Merkantilizm tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+					societal_value:mercantilism_vs_free_trade < -50
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:privy_council
+					}
+					government_type = government_type:monarchy
+					government_reform:privy_council = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:privy_council = {
+						is_implementable_in = scope:actor
+					}
+				}
+				AND = {
+					NOT = {
+						has_reform = government_reform:the_court_of_wards_and_liveries
+					}
+					government_type = government_type:monarchy
+					government_reform:the_court_of_wards_and_liveries = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:the_court_of_wards_and_liveries = {
+						is_implementable_in = scope:actor
+					}
+				}
+			}
+		}
+	}
+	ai_tick = monthly
+	ai_tick_frequency = 48
+	ai_will_do = {
+		value = 100
+	}
+	effect = {
+		scope:actor = {
+			# ADIM 1: Statute of Monopolies (Common - Production Eff)
+			if = {
+				limit = {
+					NOT = {
+						has_reform = government_reform:statute_of_monopolies
+					}
+					government_reform:statute_of_monopolies = {
+						is_allowed_for = scope:actor
+					}
+					government_reform:statute_of_monopolies = {
+						is_implementable_in = scope:actor
+					}
+					# # AI'ın Merkantilizm tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+					societal_value:mercantilism_vs_free_trade < -50
+				}
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					# Age 4 Useless Reforms
+					if = {
+						limit = {
+							has_reform = government_reform:policy_of_calculated_delay
+						}
+						remove_reform = government_reform:policy_of_calculated_delay
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:the_loyalty_act
+						}
+						remove_reform = government_reform:the_loyalty_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_consolidation_act
+						}
+						remove_reform = government_reform:diplomatic_consolidation_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:cultural_recognition_act
+						}
+						remove_reform = government_reform:cultural_recognition_act
+					}
+					# YEDEK: Age 1-3 Useless Reforms
+					else_if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:colonial_expansion
+						}
+						remove_reform = government_reform:colonial_expansion
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:vassal_obligation_act
+						}
+						remove_reform = government_reform:vassal_obligation_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy, Autocracy and Age 1-4 Useless Reform Remover (feudal_theocracy and autocracy carry no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_laws_enforced
+						}
+						remove_reform = government_reform:religious_laws_enforced
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:mercenary_registration_act
+						}
+						remove_reform = government_reform:mercenary_registration_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:multilingual_diplomats
+						}
+						remove_reform = government_reform:multilingual_diplomats
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:local_army_organization
+						}
+						remove_reform = government_reform:local_army_organization
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:autocracy
+						}
+						remove_reform = government_reform:autocracy
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# government_reform:statute_of_monopolies = {
+						# 	is_allowed_for = scope:actor
+						# }
+						# government_reform:statute_of_monopolies = {
+						# 	is_implementable_in = scope:actor
+						# }
+						# NOT = {
+						# 	has_reform = government_reform:statute_of_monopolies
+						# }
+						# # AI'ın Merkantilizm tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+						societal_value:mercantilism_vs_free_trade < -50
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.1
+						days = 15
+					}
+				}
+			}
+			# ADIM 2: privy_council
+			if = {
+				limit = {
+					OR = {
+						has_reform = government_reform:statute_of_monopolies
+						# NAND, not NOT: 'not (allowed and past -50)' (see Age 3 step 2).
+						NAND = {
+							government_reform:statute_of_monopolies = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+							# # AI'ın Merkantilizm tarafında (sol eksen) %50'den fazla ilerlemiş olması şartı
+							societal_value:mercantilism_vs_free_trade < -50
+						}
+					}
+					NOT = {
+						has_reform = government_reform:privy_council
+					}
+					government_type = government_type:monarchy
+					government_reform:privy_council = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					if = {
+						limit = {
+							has_reform = government_reform:policy_of_calculated_delay
+						}
+						remove_reform = government_reform:policy_of_calculated_delay
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:the_loyalty_act
+						}
+						remove_reform = government_reform:the_loyalty_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_consolidation_act
+						}
+						remove_reform = government_reform:diplomatic_consolidation_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:cultural_recognition_act
+						}
+						remove_reform = government_reform:cultural_recognition_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:colonial_expansion
+						}
+						remove_reform = government_reform:colonial_expansion
+					}
+					# YEDEK: Age 1 ve Age 2 Useless Reforms
+					else_if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy, Autocracy and Age 1-4 Useless Reform Remover (feudal_theocracy and autocracy carry no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_laws_enforced
+						}
+						remove_reform = government_reform:religious_laws_enforced
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:mercenary_registration_act
+						}
+						remove_reform = government_reform:mercenary_registration_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:multilingual_diplomats
+						}
+						remove_reform = government_reform:multilingual_diplomats
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:local_army_organization
+						}
+						remove_reform = government_reform:local_army_organization
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:autocracy
+						}
+						remove_reform = government_reform:autocracy
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# government_reform:administration_of_clerical_lands = {
+						# 	is_allowed_for = scope:actor
+						# }
+						# government_reform:administration_of_clerical_lands = {
+						# 	is_implementable_in = scope:actor
+						# }
+						# NOT = {
+						# 	has_reform = government_reform:administration_of_clerical_lands
+						# }
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.2
+						days = 15
+					}
+				}
+			}
+			# ADIM 3: the_court_of_wards_and_liveries
+			if = {
+				limit = {
+					# Statute settled first (the step order is Statute, Privy Council,
+					# Court of Wards): without this, with no free slot, step 1 freed one
+					# for the Statute and this step queued event 7 for the same slot.
+					OR = {
+						has_reform = government_reform:statute_of_monopolies
+						NAND = {
+							government_reform:statute_of_monopolies = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+							societal_value:mercantilism_vs_free_trade < -50
+						}
+					}
+					OR = {
+						has_reform = government_reform:privy_council
+						NAND = {
+							government_type = government_type:monarchy
+							government_reform:privy_council = {
+								is_allowed_for = scope:actor
+								is_implementable_in = scope:actor
+							}
+						}
+					}
+					NOT = {
+						has_reform = government_reform:the_court_of_wards_and_liveries
+					}
+					government_type = government_type:monarchy
+					government_reform:the_court_of_wards_and_liveries = {
+						is_allowed_for = scope:actor
+						is_implementable_in = scope:actor
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots = 0
+					}
+					if = {
+						limit = {
+							has_reform = government_reform:policy_of_calculated_delay
+						}
+						remove_reform = government_reform:policy_of_calculated_delay
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:the_loyalty_act
+						}
+						remove_reform = government_reform:the_loyalty_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_consolidation_act
+						}
+						remove_reform = government_reform:diplomatic_consolidation_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:cultural_recognition_act
+						}
+						remove_reform = government_reform:cultural_recognition_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:colonial_expansion
+						}
+						remove_reform = government_reform:colonial_expansion
+					}
+					# YEDEK: Age 1 ve Age 2 Useless Reforms
+					else_if = {
+						limit = {
+							has_reform = government_reform:trade_office_network
+						}
+						remove_reform = government_reform:trade_office_network
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_tolerance
+						}
+						remove_reform = government_reform:religious_tolerance
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:diplomatic_traditions
+						}
+						remove_reform = government_reform:diplomatic_traditions
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:enforce_religious_adherence
+						}
+						remove_reform = government_reform:enforce_religious_adherence
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:plutocratic_ethos
+						}
+						remove_reform = government_reform:plutocratic_ethos
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:garrison_system
+						}
+						remove_reform = government_reform:garrison_system
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_nobility
+						}
+						remove_reform = government_reform:feudal_nobility
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:of_noble_bearing
+						}
+						remove_reform = government_reform:of_noble_bearing
+					}
+					# Theocracy, Autocracy and Age 1-4 Useless Reform Remover (feudal_theocracy and autocracy carry no age).
+					else_if = {
+						limit = {
+							has_reform = government_reform:feudal_theocracy
+						}
+						remove_reform = government_reform:feudal_theocracy
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:religious_laws_enforced
+						}
+						remove_reform = government_reform:religious_laws_enforced
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:mercenary_registration_act
+						}
+						remove_reform = government_reform:mercenary_registration_act
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:multilingual_diplomats
+						}
+						remove_reform = government_reform:multilingual_diplomats
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:agricultural_cultivation
+						}
+						remove_reform = government_reform:agricultural_cultivation
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:local_army_organization
+						}
+						remove_reform = government_reform:local_army_organization
+					}
+					else_if = {
+						limit = {
+							has_reform = government_reform:autocracy
+						}
+						remove_reform = government_reform:autocracy
+					}
+				}
+				if = {
+					limit = {
+						num_open_reform_slots >= 1
+						# government_reform:administration_of_clerical_lands = {
+						# 	is_allowed_for = scope:actor
+						# }
+						# government_reform:administration_of_clerical_lands = {
+						# 	is_implementable_in = scope:actor
+						# }
+						# NOT = {
+						# 	has_reform = government_reform:administration_of_clerical_lands
+						# }
+					}
+					trigger_event_silently = {
+						id = reai_age_manager_events.7
+						days = 15
+					}
+				}
+			}
+		}
+	}
+}

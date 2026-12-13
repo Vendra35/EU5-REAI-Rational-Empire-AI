@@ -1,0 +1,64 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_dan.36: option b - Denmark never moved its court to London; the move is fantasy.
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_dan.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_dan
+
+flavor_dan.36 = { #Legacy of the North Sea Empire
+	type = country_event
+	title = flavor_dan.36.title
+	desc = flavor_dan.36.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = DAN
+		from = 1337.1.1
+		to = 1836.1.1
+		monthly_chance = 1
+	}
+
+	trigger = {
+		location:london = {
+			owner = root
+			controller = root
+			is_capital = no
+		}
+		NOT = {
+			capital = { region = region:great_britain_region }
+		}
+		at_war = no
+	}
+
+	immediate = {
+		location:london = {
+		save_scope_as = target_location
+		}
+	}
+
+	option = {
+		name = flavor_dan.36.a
+		set_capital = location:london
+		location:london = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+	}
+
+	option = {
+		name = flavor_dan.36.b
+		historical_option = yes
+		capital = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+	}
+}

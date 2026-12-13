@@ -1,0 +1,45 @@
+﻿# REAI: the war goals of the Catholic claims of the age. Vanilla's
+# parliament_conquer_province (wargoals/00_default.txt:57-67): conquer_cost 1.25,
+# antagonism 1.25, ticking_war_score 0.5. The numbers are Dynamic Early Conquests'.
+
+# Ages 1-2, a Catholic against a Catholic: a war between Christian princes is dear
+reai_early_catholic_conquest = {
+	type = take_province
+
+	attacker = {
+		conquer_cost = 1.75
+		subjugate_cost = 1.50
+		antagonism = 1.25
+	}
+	defender = {
+	}
+	ticking_war_score = 1.0
+}
+
+# Ages 1-3, a Catholic against another faith
+reai_early_religious_conquest = {
+	type = take_province
+
+	attacker = {
+		conquer_cost = 1.25
+		subjugate_cost = 1.25
+		antagonism = 1.00
+	}
+	defender = {
+	}
+	ticking_war_score = 1.0
+}
+
+# Age 3, a Catholic against a Catholic
+reai_late_catholic_conquest = {
+	type = take_province
+
+	attacker = {
+		conquer_cost = 1.50
+		subjugate_cost = 1.25
+		antagonism = 1.25
+	}
+	defender = {
+	}
+	ticking_war_score = 1.25
+}

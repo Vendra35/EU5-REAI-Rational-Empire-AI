@@ -1,0 +1,167 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_oma.5: option b - Oman's rulers never resided in Kilwa (the later move was to Zanzibar).
+# flavor_oma.10: option a - Nizwa's fort is built and Nizwa is the capital: Nasir bin Murshid moved the capital to Nizwa
+#   (after 1624) and Sultan bin Saif built the fort (1668).
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_OMA.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_oma
+
+flavor_oma.5 = {
+	type = country_event
+	title = flavor_oma.5.title
+	desc = flavor_oma.5.desc
+	outcome = neutral
+	fire_only_once = yes
+	
+	dynamic_historical_event = {
+		tag = OMA
+		from = 1500.1.1
+		to = 1700.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		owns = location:kilwa_kisiwani
+		location:kilwa_kisiwani = {
+			is_city = yes
+			is_capital = no
+		}
+	}
+
+	illustration_tags = {
+        10 = regular
+        10 = interior
+    }
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= {
+			save_scope_as = target_character
+		}
+		location:kilwa_kisiwani = {
+			save_scope_as = target_location
+		}
+	}
+
+	option = {
+		name = flavor_oma.5.a
+		set_capital = location:kilwa_kisiwani
+		location:kilwa_kisiwani = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+		change_societal_value = {
+			type = outward_vs_inward
+			value = societal_value_move_to_left
+		}
+	}
+
+	option = {
+		name = flavor_oma.5.b
+		historical_option = yes
+		change_societal_value = {
+			type = outward_vs_inward
+			value = societal_value_move_to_right
+		}
+		capital = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+	}
+}
+
+flavor_oma.10 = {
+	type = country_event
+	title = flavor_oma.10.title
+	desc = flavor_oma.10.desc
+	outcome = neutral
+
+	historical_info = flavor_oma.10.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = OMA
+		from = 1500.1.1
+		to = 1700.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		owns = location:nizwa
+		gold >= {
+			value = root.monthly_income_trade_and_tax
+			multiply = 7
+		}
+	}
+
+	illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= {
+			save_scope_as = target_character
+		}
+
+		location:nizwa = {
+			save_scope_as = target_location
+		}
+	}
+
+	option = {
+		name = flavor_oma.10.a
+		historical_option = yes
+
+		location:nizwa = {
+			construct_building = {
+				building_type = building_type:oma_nizwa_fort
+				cost_multiplier = 1
+			}
+
+			change_development = development_mild_bonus
+		}
+
+		if = {
+			limit = {
+				location:nizwa = { is_capital = no }
+			}
+			set_capital = location:nizwa
+		}
+
+		change_gold_effect = { scale = -2 }
+	}
+
+	option = {
+		name = flavor_oma.10.b
+
+		location:nizwa = {
+			change_development = development_mild_bonus
+		}
+
+		if = {
+			limit = {
+				location:nizwa = { is_capital = no }
+			}
+			set_capital = location:nizwa
+		}
+
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = flavor_oma.10.c
+
+		add_prestige = prestige_mild_penalty
+	}
+}

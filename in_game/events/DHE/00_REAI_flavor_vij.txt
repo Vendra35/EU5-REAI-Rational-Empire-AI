@@ -1,0 +1,68 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_vij.5: option a - Vellore becomes the capital: Vijayanagara ruled from Vellore 1604-1646. The event's window ends in
+#   1600, so the move comes a little early, but it is the only road to Vellore.
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_vij.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_vij
+
+flavor_vij.5 = {
+	type = country_event
+	title = flavor_vij.5.title
+	desc = flavor_vij.5.desc
+	outcome = neutral
+	historical_info = flavor_vij.5.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = VIJ
+		from = 1560.1.1
+		to = 1600.1.1
+		monthly_chance = 2
+	}
+
+	immediate = {
+		location:vellore = {
+			save_scope_as = target_location	}
+	}
+
+	trigger = {
+		owns = location:vellore
+	}
+
+	option = {
+		name = flavor_vij.5.a
+		historical_option = yes
+
+		location:vellore = {
+			construct_building = {
+				building_type = building_type:star_fort
+				cost_multiplier = 0.75
+				cost_multiplier_reason = "military_cheap_sponsorship"
+			}
+		}
+		set_capital = location:vellore
+	}
+	option = {
+		name = flavor_vij.5.b
+
+		location:vellore = {
+			construct_building = {
+				building_type = building_type:star_fort
+				cost_multiplier = 0.75
+				cost_multiplier_reason = "military_cheap_sponsorship"
+			}
+		}
+	}
+	option = {
+		name = flavor_vij.5.c
+		add_prestige = prestige_mild_penalty
+	}
+}

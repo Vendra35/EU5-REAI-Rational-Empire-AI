@@ -1,0 +1,187 @@
+﻿# REAI: who may declare a war without a casus belli. Read by the two auto
+# modifiers of in_game/common/auto_modifiers/REAI_auto_modifiers.txt.
+# Loc keys rule_<key>, setting_<key>, setting_<key>_desc
+# (game_rules/_game_rules.info); flag as vanilla's (00_game_rules.txt).
+reai_no_cb_wars = {
+	default = reai_no_cb_wars_ai
+
+	reai_no_cb_wars_everyone = {
+		flag = general_rule
+	}
+
+	reai_no_cb_wars_ai = {
+		flag = general_rule
+	}
+
+	reai_no_cb_wars_off = {
+		flag = general_rule
+	}
+}
+
+# REAI: how long the HRE immunity from parliament claims lasts. Read by
+# reai_hre_immunity_has_ended (in_game/common/scripted_triggers/REAI_parliament_triggers.txt).
+reai_hre_immunity = {
+	default = reai_hre_immunity_war_of_religions
+
+	reai_hre_immunity_war_of_religions = {
+		flag = general_rule
+	}
+
+	reai_hre_immunity_discovery = {
+		flag = general_rule
+	}
+
+	reai_hre_immunity_reformation = {
+		flag = general_rule
+	}
+
+	reai_hre_immunity_absolutism = {
+		flag = general_rule
+	}
+
+	reai_hre_immunity_off = {
+		flag = general_rule
+	}
+}
+
+# REAI: the Catholic claims of the age (casus_belli and wargoals/
+# REAI_parliament_era_claims.txt). Read by reai_claims_of_the_age_apply
+# (in_game/common/scripted_triggers/REAI_parliament_triggers.txt) when the
+# parliament's Fabricate Casus Belli grants a claim; where it is false the
+# claim is vanilla's. AI Only by default (the author, 2026-11-07): a player
+# gets vanilla's claim unless the rule is set to Everyone.
+reai_claims_of_the_age = {
+	default = reai_claims_of_the_age_ai
+
+	reai_claims_of_the_age_everyone = {
+		flag = general_rule
+	}
+
+	reai_claims_of_the_age_ai = {
+		flag = general_rule
+	}
+
+	reai_claims_of_the_age_off = {
+		flag = general_rule
+	}
+}
+
+# REAI: levies of the age. Read by the three auto modifiers
+# reai_levies_of_the_age_mild / _strong / _historical (in_game/common/
+# auto_modifiers/REAI_auto_modifiers.txt). Off by default: the rule binds
+# everyone.
+reai_levies_of_the_age = {
+	default = reai_levies_of_the_age_off
+
+	reai_levies_of_the_age_off = {
+		flag = general_rule
+	}
+
+	reai_levies_of_the_age_mild = {
+		flag = general_rule
+	}
+
+	reai_levies_of_the_age_strong = {
+		flag = general_rule
+	}
+
+	reai_levies_of_the_age_historical = {
+		flag = general_rule
+	}
+}
+
+# REAI: the fort limit (1.3.2). Read by the two auto modifiers
+# reai_fort_limit_fewer / _few (in_game/common/auto_modifiers/
+# REAI_auto_modifiers.txt). Off by default: the rule binds everyone.
+reai_fort_limit = {
+	default = reai_fort_limit_off
+
+	reai_fort_limit_off = {
+		flag = general_rule
+	}
+
+	reai_fort_limit_fewer = {
+		flag = general_rule
+	}
+
+	reai_fort_limit_few = {
+		flag = general_rule
+	}
+}
+
+# REAI: historical seats (tools/gen_seats.py). Read by reai_seats_pulse
+# (in_game/common/on_action/REAI_on_actions.txt). AI Only by default (the
+# author, 2026-11-07): the AI's great powers get their historical provincial
+# seats as proximity sources; a player builds local governors, or picks
+# Everyone.
+reai_historical_seats = {
+	default = reai_historical_seats_ai
+
+	reai_historical_seats_ai = {
+		flag = general_rule
+	}
+
+	reai_historical_seats_everyone = {
+		flag = general_rule
+	}
+
+	reai_historical_seats_off = {
+		flag = general_rule
+	}
+}
+
+# REAI: child education (1.4.2). Read by reai_education_pulse
+# (in_game/common/on_action/REAI_on_actions.txt). On 1.4.7 the AI's own code
+# moves about one child in a thousand off Balanced Education - Gifted and
+# Prodigy children only, and by itself no heir (KB
+# ai.the-ai-moves-about-one-child-in-a-thousand-off-balanced-education).
+# AI Only: AI countries give a child the education its talent fits and give a
+# child ruler or the heir the Expensive Education, free. Everyone adds the
+# fitted education for a player's children and nothing else; it is the
+# default since the silent re-upload of 2026-11-16 (the author, who tried it
+# as a player that day; AI Only until then).
+reai_child_education = {
+	default = reai_child_education_everyone
+
+	reai_child_education_ai = {
+		flag = general_rule
+	}
+
+	reai_child_education_everyone = {
+		flag = general_rule
+	}
+
+	reai_child_education_off = {
+		flag = general_rule
+	}
+}
+
+# REAI: AI manpower (1.4.4). Read by the two auto modifiers
+# reai_ai_manpower_25 / _50 (in_game/common/auto_modifiers/
+# REAI_auto_modifiers.txt). Off by default: REAI gives the AI no resources
+# unless the player asks for a harder game (the author, 2026-11-24). _near:
+# AI countries whose capital lies in Europe, the Middle East, North Africa or
+# Central Asia; _world: every AI country.
+reai_ai_manpower = {
+	default = reai_ai_manpower_off
+
+	reai_ai_manpower_off = {
+		flag = general_rule
+	}
+
+	reai_ai_manpower_25_near = {
+		flag = general_rule
+	}
+
+	reai_ai_manpower_50_near = {
+		flag = general_rule
+	}
+
+	reai_ai_manpower_25_world = {
+		flag = general_rule
+	}
+
+	reai_ai_manpower_50_world = {
+		flag = general_rule
+	}
+}

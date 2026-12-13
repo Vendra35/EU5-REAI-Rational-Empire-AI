@@ -1,0 +1,53 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_eth.70: option a - Fasilides founded Gondar as the permanent capital in 1636.
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_ETH.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_eth
+
+flavor_eth.70 = { #Gondar - A new Capital
+	type = country_event
+	title = flavor_eth.70.title
+	desc = flavor_eth.70.desc
+	outcome = neutral
+		
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = ETH
+		from = 1630.1.1
+		to = 1700.1.1
+		monthly_chance = 5
+	}
+	
+	trigger = {
+		owns = location:gonder
+		location:gonder = { integration_level = core }
+		NOT = { capital = location:gonder }
+	}
+	illustration_tags = {
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_background_effect = { background = estate_type:clergy_estate }
+		ruler = { 
+			save_scope_as = target_character 
+		}
+	}
+
+	option = {
+		name = flavor_eth.70.a
+		historical_option = yes
+		set_capital = location:gonder
+	}
+	option = {
+		name = flavor_eth.70.b
+		add_stability = stability_mild_bonus
+	}
+}

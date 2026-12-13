@@ -1,0 +1,70 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_kor.23: option a - The capital moves to Namgyeong, renamed Hanseong (Seoul): Joseon, 1394.
+#   (It moves the capital through move_capital_event_effect, so a set_capital census misses it.)
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_KOR.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_kor
+
+flavor_kor.23 = {
+	type = country_event
+	title = flavor_kor.23.title
+	desc = flavor_kor.23.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = KOR
+		from = 1390.1.1
+		to = 1450.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:namgyeong
+		capital != location:namgyeong
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:namgyeong = {
+			save_scope_as = target_location
+		}
+
+		capital = {
+			save_scope_as = current_capital
+		}
+	}
+
+	option = {
+		name = flavor_kor.23.a
+		historical_option = yes
+
+		move_capital_event_effect = {
+			from = scope:current_capital
+			to = scope:target_location
+		}
+
+		scope:target_location = {
+			rename_location = hanseong
+		}
+	}
+
+	option = {
+		name = flavor_kor.23.b
+
+		add_prestige = prestige_mild_bonus
+	}
+}

@@ -1,0 +1,139 @@
+﻿# REAI: the setup a campaign gets ONCE - on its first day, or in the first
+# month after REAI joins a running campaign (1.4.2).
+# on_game_start runs at a new game only (KB
+# events.a-one-shot-init-is-lost-when-a-mod-joins-a-running-campaign), so
+# in_game/common/on_action/REAI_on_actions.txt calls these effects from
+# on_game_start AND from reai_setup_check, a monthly test for the stamp.
+# Nothing here reads the scope it is called from: on_game_start has none, the
+# monthly test runs in a country's.
+
+# The independence rule's variable, the day-one estate and crown setup, the
+# stamp. The two events are fire_only_once, and that alone keeps a second
+# call out: their own has / has-not tests would not, since an AI takes a
+# revoked privilege back within months and the age managers remove Autocracy
+# again. (Moved here unchanged from reai_on_start, 2026-11-14.)
+reai_day_one_setup = {
+	# read by the independence rule's guard (eu5-knowledge
+	# tools/gen_independence.py): with the 1066 mod loaded too, the rule
+	# holds all game instead of ending at 1337.4.1
+	set_global_variable = reai_independence_rule
+	random_country = {
+		limit = {
+			is_human = no
+		}
+		trigger_event_silently = reai_better_ai_crown_power_man.1
+		trigger_event_silently = reai_better_ai_estate_man.1
+	}
+	reai_stamp_setup = yes
+}
+
+# The stamp reai_setup_check looks for. A NUMBER, so a later REAI can add a
+# setup step and run only that step where the stamp is lower; today the one
+# test is "missing". Vanilla's form: expedition_types/cape_route_to_india.txt:360.
+reai_stamp_setup = {
+	set_global_variable = { name = reai_setup_version value = 1 }
+}
+
+# REAI's AI personalities (the story is at reai_personalities_on_start in
+# REAI_on_actions.txt). (Moved here unchanged, 2026-11-14.)
+reai_set_personalities = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = ai_personalities_random }
+		}
+		# Since 2026-11-22 a few more keys follow history (the author's word;
+		# research, review and a web-sourced history check: the law book's
+		# research/2026-11-22/reai-historical-personalities-*.md and
+		# reai-personalities-history-check-opus.md). Vanilla keys only: vanilla
+		# script tests some keys by NAME (KB ai.vanilla-script-reads-the-ai-
+		# personality-key), so a new key would miss those paths. They arrive in a
+		# new campaign and in the first month after REAI joins one (reai_setup_check,
+		# REAI_on_actions.txt); a campaign begun with an earlier REAI keeps the keys
+		# it was given.
+		c:ARA ?= {	# vanilla: not listed (the default personality) - a sea-trading crown that took Majorca (1343-44) and Naples (1442) when chances came
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_opportunistic
+			}
+		}
+		c:BRA ?= {	# vanilla: ai_expansionist
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_competitive
+			}
+		}
+		# DAN keeps vanilla's ai_expansionist since 2026-11-22 (Competitive until
+		# then): Valdemar IV took back the kingdom by purchase and war, but the
+		# Kalmar Union came by inheritance and election, and Competitive's
+		# dynastic_acquisition_preference_modifier -0.7 ran against that.
+		# HAB keeps vanilla's ai_cautious since 2026-11-22 (Competitive until
+		# then): the Habsburgs grew by marriage, and Competitive's
+		# dynastic_acquisition_preference_modifier -0.7 ran against that
+		# (the author's word).
+		# HUN keeps vanilla's ai_expansionist since 2026-11-22 (ai_isolationist
+		# from 2026-07-24, when it attacked Austria and its neighbours too often):
+		# REAI's HRE immunity and casus-belli rule, both later, now keep its
+		# parliament claims off the Empire's members (the author's word).
+		c:KIE ?= {	# vanilla: not listed (the default personality)
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_defensive
+			}
+		}
+		# LIT keeps vanilla's ai_defensive since 2026-11-22 (Competitive until
+		# then). Vanilla's Krewo chain opens only while Lithuania is allied with
+		# Poland and holds fewer than 150 locations (flavor_pol.55,
+		# events/DHE/flavor_pol.txt:3628-3630); a key that expands faster, or
+		# ai_expansionist with its alliance gate (scripted_relations/alliance.txt:411),
+		# works against the union that defined Lithuania (KB
+		# research/2026-11-22/reai-historical-personalities-plan-review-opus.md, F1).
+		c:MEI ?= {	# vanilla: not listed (the default personality)
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_cautious
+			}
+		}
+		c:NOR ?= {	# vanilla: not listed (the default personality) - weakened by the Black Death, it passed to Denmark's king (1380)
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_defensive
+			}
+		}
+		c:NOV ?= {	# vanilla: not listed (the default personality) - a merchant republic on the defensive against Sweden and Muscovy
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_defensive
+			}
+		}
+		c:ORM ?= {	# vanilla: not listed (the default personality) - Ormus (Hormuz), a Gulf trading kingdom that paid tribute to stronger neighbours
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_cautious
+			}
+		}
+		c:SER ?= {	# vanilla: not listed (the default personality)
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_competitive
+			}
+		}
+		c:TLE ?= {	# vanilla: not listed (the default personality) - besieged and taken by the Marinids in 1337 and 1352
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_defensive
+			}
+		}
+		c:TRE ?= {	# vanilla: not listed (the default personality) - survived to 1461 partly by marrying its princesses to its Turkmen neighbours
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_friendly
+			}
+		}
+		c:VEN ?= {	# vanilla: ai_cautious
+			if = {
+				limit = { is_ai = yes }
+				set_personality = ai_personality:ai_opportunistic
+			}
+		}
+	}
+}

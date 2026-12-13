@@ -1,0 +1,100 @@
+﻿# REAI: the Catholic claims of the age, granted only by the parliament's
+# prepare_for_war (generic_actions/zz_REAI_parliament_addon.txt). Each is
+# vanilla's cb_parliament_conquer_province (casus_belli/parliament_conquest.txt:5-35)
+# with its own war goal (wargoals/REAI_parliament_era_claims.txt).
+
+cb_reai_early_catholic_conquest = {
+	create_visible = {
+		has_casus_belli_of_type_on = {
+			target = scope:target
+			type = casus_belli:cb_reai_early_catholic_conquest
+		}
+	}
+	create_enabled = {
+		scope:target = {
+			any_owned_location = {
+				is_core_of = root
+			}
+		}
+	}
+	declare_enabled = {
+		scope:target_province ?= {
+			any_location_in_province = {
+				owner = scope:target
+			}
+		}
+	}
+
+	#scopes are actor/recipient for countries, while root = province checked.
+	province = {
+		any_location_in_province = {
+			is_core_of = scope:actor
+		}
+	}
+
+	war_goal_type = reai_early_catholic_conquest
+}
+
+cb_reai_early_religious_conquest = {
+	create_visible = {
+		has_casus_belli_of_type_on = {
+			target = scope:target
+			type = casus_belli:cb_reai_early_religious_conquest
+		}
+	}
+	create_enabled = {
+		scope:target = {
+			any_owned_location = {
+				is_core_of = root
+			}
+		}
+	}
+	declare_enabled = {
+		scope:target_province ?= {
+			any_location_in_province = {
+				owner = scope:target
+			}
+		}
+	}
+
+	#scopes are actor/recipient for countries, while root = province checked.
+	province = {
+		any_location_in_province = {
+			is_core_of = scope:actor
+		}
+	}
+
+	war_goal_type = reai_early_religious_conquest
+}
+
+cb_reai_late_catholic_conquest = {
+	create_visible = {
+		has_casus_belli_of_type_on = {
+			target = scope:target
+			type = casus_belli:cb_reai_late_catholic_conquest
+		}
+	}
+	create_enabled = {
+		scope:target = {
+			any_owned_location = {
+				is_core_of = root
+			}
+		}
+	}
+	declare_enabled = {
+		scope:target_province ?= {
+			any_location_in_province = {
+				owner = scope:target
+			}
+		}
+	}
+
+	#scopes are actor/recipient for countries, while root = province checked.
+	province = {
+		any_location_in_province = {
+			is_core_of = scope:actor
+		}
+	}
+
+	war_goal_type = reai_late_catholic_conquest
+}

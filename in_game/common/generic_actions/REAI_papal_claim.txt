@@ -1,0 +1,238 @@
+﻿# REAI: the papal claim. A Catholic country in the Pope's favour asks him to
+# bless its claim on a province of a Catholic country he holds in low regard,
+# and gets a casus belli for it - the AI and the player alike. With REAI's ban
+# on wars without a casus belli (auto_modifiers/REAI_auto_modifiers.txt) it is
+# one more road to a legal war. The idea is Dynamic Early Conquests'
+# (BaconDoneRight, a 1.1.9 mod); this is a new build on vanilla 1.3.11:
+# - allow (papacy, the Pope's opinion, not his rival or enemy) and the
+#   20-year cooldown: request_aid, generic_actions/catholic.txt:79-120
+# - the religion picker: request_cardinal_seat, catholic.txt:275-283
+# - the country and province pickers, the AI's target list and its weight:
+#   prepare_for_war, generic_actions/parliament.txt:349-535
+reai_request_papal_claim = {
+	type = religious
+	# No message: its type would have to be registered in main_menu/gui/messagetypes.txt,
+	# one engine file a mod cannot add to; without this line the game logs
+	# 'Failed to find message type: PERFORM_reai_request_papal_claim_ACTION' at load
+	# (measured 2026-09-19; KB gui.message-type-lookup-happens-at-load-not-on-perform)
+	show_message = no
+
+	sound = UI_action_religion_generic
+
+	ai_tick = monthly
+	ai_tick_frequency = 24
+	automation_tick = never
+
+	potential = {
+		scope:actor.religion = religion:catholic
+		scope:actor = {
+			NOT = { tag = PAP }
+		}
+	}
+
+	allow = {
+		papacy_active = yes
+		country_exists = c:PAP
+		# The Pope's word carries until the Age of Absolutism
+		NOR = {
+			current_age = age_5_absolutism
+			current_age = age_6_revolutions
+		}
+		scope:actor = {
+			NOR = {
+				is_rival_of = c:PAP
+				is_enemy_of = c:PAP
+			}
+			c:PAP = {
+				this_opinion_of_prev > 50
+			}
+		}
+	}
+
+	cooldown = {
+		type = reai_recently_requested_papal_claim
+		years = 20
+	}
+
+	# 50 religious influence (prices/00_hardcoded.txt:783)
+	price = price:demand_church_tax_price
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		ai_interaction_source_list = {
+			scope:actor = {
+				every_country_in_diplomatic_range = {
+					limit = {
+						religion ?= religion:catholic
+						NOT = { tag = PAP }
+						NOT = { is_subject_or_below_of = scope:actor }
+						NOT = {
+							scope:actor = {
+								is_subject_or_below_of = prev
+							}
+						}
+						c:PAP = {
+							this_opinion_of_prev < 50
+						}
+						scope:actor = {
+							OR = {
+								wants_casus_belli_with = prev
+								AND = {
+									NOT = { has_casus_belli_on = prev }
+									wants_to_attack = prev
+								}
+							}
+						}
+					}
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target
+		pre_evaluation_sort_value = {
+			if = {
+				limit = {
+					scope:target ?= {
+						is_rival_of = scope:actor
+					}
+				}
+				add = {
+					desc = "game_concept_rival"
+					value = 100
+				}
+			}
+			if = {
+				limit = {
+					exists = scope:actor
+					exists = scope:target
+				}
+				subtract = {
+					desc = "OUR_OPINION_TOOLTIP"
+					value = "scope:actor.opinion(scope:target)"
+					divide = 10
+				}
+			}
+		}
+		pre_evaluation_number_to_evaluate_fully = 1
+		name = "prepare_for_war_select_title"
+		none_available_msg_key = "prepare_for_war_no_countries"
+		column = {
+			data = name
+		}
+		column = {
+			data = population
+		}
+		# Run for every country the picker considers, landless ones included, on
+		# every refresh, so every link is guarded with ?= (a bare religion = X here
+		# logged 13,020 lines in six minutes; KB
+		# gui.a-select-trigger-visible-runs-for-every-country-and-logs-a-broken-link-each-time)
+		visible = {
+			NOT = { has_target_casus_belli_on_us = root }
+			NOT = { has_truce_with = scope:actor }
+			# Not our own subjects at any depth (is_subject_of is direct-only: a
+			# fiefdom of our appanage passed it; KB scope.is-subject-of-is-direct-only),
+			# and never our own overlord
+			NOT = { is_subject_or_below_of = scope:actor }
+			NOT = {
+				scope:actor = {
+					is_subject_or_below_of = root
+				}
+			}
+			is_rebel_country = no
+			scope:actor = {
+				within_diplomatic_range = root
+			}
+			# Guarded as vanilla does (generic_actions/guelphs_and_ghibellines.txt:414):
+			# a landless country passes every test above, and a bare capital = { }
+			# then logged 3,654 lines in two minutes
+			capital ?= { is_discovered_by = scope:actor }
+			religion ?= religion:catholic
+			NOT = { tag = PAP }
+			c:PAP = {
+				this_opinion_of_prev < 50
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		source = target
+		target_flag = target_province
+		pre_evaluation_sort_value = {
+			add = {
+				value = {
+					capital = {
+						add = {
+							value = "border_distance_to(scope:actor)"
+							multiply = -1
+						}
+					}
+				}
+			}
+
+			add = province_tax_base
+		}
+		pre_evaluation_number_to_evaluate_fully = 1
+		name = "prepare_for_war_select_province_title"
+		none_available_msg_key = "no_valid_provinces"
+		column = {
+			data = name
+		}
+		column = {
+			data = population
+		}
+		column = {
+			data = province_our_primary_culture_percentage
+		}
+		column = {
+			data = province_tax_base
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			if = {
+				limit = {
+					exists = scope:target
+					exists = scope:target_province
+				}
+				add_casus_belli = {
+					target = scope:target
+					type = casus_belli:cb_reai_papal_claim
+					province = scope:target_province
+				}
+			}
+			else = {
+				custom_tooltip = reai_request_papal_claim_tt
+			}
+		}
+	}
+
+	# prepare_for_war's weight: only a country the AI already means to attack
+	ai_will_do = {
+		add = 50
+		if = {
+			limit = {
+				NOT = {
+					scope:actor = {
+						wants_to_attack = scope:target
+					}
+				}
+			}
+			add = -1000
+		}
+		else = {
+			add = 1000
+		}
+	}
+}

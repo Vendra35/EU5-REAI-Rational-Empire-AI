@@ -1,0 +1,118 @@
+﻿on_game_start = {
+	on_actions = {
+		reai_on_start
+		reai_personalities_on_start
+	}
+}
+
+# REAI: historical seats (tools/gen_seats.py; docs/NEXT-WORK.md). Each month a
+# country that has or had a tag of the seat table refreshes the seats it owns
+# (in_game/common/scripted_effects/REAI_seats.txt), under the lobby rule
+# reai_historical_seats: AI Only (the default), Everyone or Off. The cheapest
+# tests first: the rule, is_ai, then the tag list. monthly_country_pulse joins
+# vanilla's own list (on_action/country_monthly.txt:2), as AAMO's does; a
+# trigger and an effect in one on_action, as PD's chambers pulse.
+monthly_country_pulse = {
+	on_actions = {
+		reai_seats_pulse
+		reai_education_pulse
+		reai_setup_check
+	}
+}
+
+reai_seats_pulse = {
+	trigger = {
+		NOT = { has_game_rule = reai_historical_seats_off }
+		OR = {
+			has_game_rule = reai_historical_seats_everyone
+			is_ai = yes
+		}
+		reai_seats_state = yes
+	}
+	effect = {
+		reai_seats_monthly = yes
+	}
+}
+
+# REAI: child education (1.4.2). Each month a country
+# under the lobby rule reai_child_education - Everyone (the default since the
+# re-upload of 2026-11-16), AI Only or Off - looks at the children at its
+# court (every_character: 'all
+# characters in a country', effects.log:1883). The work is
+# scripted_effects/REAI_education.txt, the tests
+# scripted_triggers/REAI_education_triggers.txt; root there is this country
+# (KB scope.scripted-trigger-root-is-the-callers).
+reai_education_pulse = {
+	trigger = {
+		NOT = { has_game_rule = reai_child_education_off }
+		OR = {
+			has_game_rule = reai_child_education_everyone
+			is_ai = yes
+		}
+	}
+	effect = {
+		every_character = {
+			limit = {
+				reai_education_candidate = yes
+			}
+			reai_educate_child = yes
+		}
+	}
+}
+
+# REAI joins a running campaign (1.4.2). on_game_start never ran there, so the
+# first country of a month that finds no stamp runs the setup; the stamp it
+# writes closes the test for every country after it. A campaign that carries
+# reai_independence_rule began with REAI 1.3.0's re-upload of 2026-09-23 or a
+# later one: its day one ran, and it gets the stamp only. Any other campaign
+# gets the whole setup, as on a first day - the estate and crown setup
+# included (the author, 2026-11-14: way A). That is also a campaign begun
+# with an older REAI, and one REAI joined late before 1.4.2: there the call
+# runs once more, and only fire_only_once keeps the two events of a campaign
+# that already had them from firing again.
+reai_setup_check = {
+	trigger = {
+		NOT = { has_global_variable = reai_setup_version }
+	}
+	effect = {
+		# the stamp is tested again here: should the engine read every
+		# country's trigger before it runs any effect, the countries after
+		# the first still find the stamp and do nothing
+		if = {
+			limit = {
+				NOT = { has_global_variable = reai_setup_version }
+			}
+			if = {
+				limit = {
+					has_global_variable = reai_independence_rule
+				}
+				reai_stamp_setup = yes
+			}
+			else = {
+				reai_day_one_setup = yes
+				reai_set_personalities = yes
+			}
+		}
+	}
+}
+
+reai_on_start = {
+	effect = {
+		# since 1.4.2 the two start handlers' bodies are scripted effects
+		# (scripted_effects/REAI_setup.txt), so that reai_setup_check can run
+		# the same two for a campaign REAI joins late
+		reai_day_one_setup = yes
+	}
+}
+
+# REAI's AI personalities for these countries, set at game start instead of a
+# whole copy of vanilla's setup/start/26_ai_personalities.txt. A new setup file
+# could not do it: a repeated key there ADDS, so a country would keep vanilla's
+# personality beside REAI's. set_personality replaces it. Under vanilla's
+# Random personalities rule vanilla re-rolls every AI country at game start
+# (on_action/ai_personalities_setup.txt), so REAI stays out of the way.
+reai_personalities_on_start = {
+	effect = {
+		reai_set_personalities = yes
+	}
+}

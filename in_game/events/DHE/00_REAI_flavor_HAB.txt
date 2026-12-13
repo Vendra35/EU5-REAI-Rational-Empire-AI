@@ -1,0 +1,219 @@
+﻿# REAI: flavor_hab.1100 fires on every Habsburg ruler change. In vanilla its
+# options carry no weights, so the AI kept moving its capital from Vienna to
+# Innsbruck or Graz, away from the land it controls best. This copy marks
+# option a (Vienna) and option d (keep the capital) as historical for the
+# player's icon. 1100 fires from on_new_ruler, not as a dynamic historical
+# event, and the Historical AI rule steers the AI only in those, so the AI is
+# weighted directly with ai_will_select (which overrules ai_chance): Vienna 100,
+# keep the capital 1, Innsbruck and Graz 0. Vienna already the capital -> it
+# stays; otherwise the AI goes back to Vienna.
+#
+# flavor_hab.1101 (Permanent Capital, a DHE 1550-1600) offers the same three
+# cities for good: option a (Vienna, the historical seat from Ferdinand I on) is
+# marked historical. Its decided_on_permanent_capital also retires 1100.
+#
+# How it overrides vanilla: the file declares vanilla's namespace and its name
+# sorts before vanilla's flavor_HAB.txt. A TRY_REPLACE: line does not work in
+# an events folder: the engine read it as a new event named
+# "TRY_REPLACE:flavor_hab.1100" and never fired it (measured 2026-09-19).
+#
+# Everything below the namespace is vanilla 1.3.11's events, copied unchanged
+# except for the historical_option lines (1100: a and d; 1101: a) and 1100's
+# ai_will_select lines. Re-copy
+# an event after a patch that changes it; tools/check_vanilla.py says which.
+namespace = flavor_hab
+
+flavor_hab.1100 = { #The current rulers capital
+	type = country_event
+	title = flavor_hab.1100.title
+	desc = flavor_hab.1100.desc
+	outcome = neutral
+	#historical_info = flavor_hab.1100.historical_info
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+
+		previous_ruler ?= {
+			save_scope_as = target_old_ruler
+		}
+	}
+
+	trigger = {
+		tag = HAB
+		at_war = no
+		government_type = government_type:monarchy
+		NOT = {
+			has_variable = decided_on_permanent_capital
+		}
+		previous_ruler = {
+			exists = yes
+		}
+		OR = {
+			owns = location:vienna
+			owns = location:innsbruck
+			owns = location:graz
+		}
+	}
+
+	option = { #Capital of the Duchy of Austria
+		name = flavor_hab.1100.a
+		historical_option = yes
+		ai_will_select = { value = 100 }
+
+		trigger = {
+			owns = location:vienna
+			location:vienna = {
+				is_capital = no
+			}
+		}
+
+		set_capital = location:vienna
+		location:vienna = {
+			add_location_modifier = {
+				modifier = habsburg_capital
+				years = 10
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = { #Capital of the Duchy of Tyrol
+		name = flavor_hab.1100.b
+		ai_will_select = { value = 0 }
+
+		trigger = {
+			owns = location:innsbruck
+			location:innsbruck = {
+				is_capital = no
+			}
+		}
+
+		set_capital = location:innsbruck
+		location:innsbruck = {
+			add_location_modifier = {
+				modifier = habsburg_capital
+				years = 10
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = { #Capital of the Duchy of Styria
+		name = flavor_hab.1100.c
+		ai_will_select = { value = 0 }
+
+		trigger = {
+			owns = location:graz
+			location:graz = {
+				is_capital = no
+			}
+		}
+
+		set_capital = location:graz
+		location:graz = {
+			add_location_modifier = {
+				modifier = habsburg_capital
+				years = 10
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = { #Fallback to keep it where the current capital is
+		name = flavor_hab.1100.d
+		historical_option = yes
+		ai_will_select = { value = 1 }
+	}
+}
+
+flavor_hab.1101 = { #Permanent Capital for the Habsburgs
+	type = country_event
+	title = flavor_hab.1101.title
+	desc = flavor_hab.1101.desc
+	outcome = neutral
+	#historical_info = flavor_hab.1101.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = HAB
+		from = 1550.1.1
+		to = 1600.1.1
+		monthly_chance = 1
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+
+		ruler = {
+			save_scope_as = target_ruler
+		}
+	}
+
+	trigger = {
+		at_war = no
+		has_ruler = yes
+		government_type = government_type:monarchy
+		OR = {
+			owns = location:vienna
+			owns = location:innsbruck
+			owns = location:graz
+		}
+	}
+
+	option = {
+		name = flavor_hab.1101.a
+		historical_option = yes
+		custom_tooltip = flavor_hab.1101.tt
+
+		trigger = {
+			owns = location:vienna
+		}
+
+		set_variable = decided_on_permanent_capital
+		set_capital = location:vienna
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = flavor_hab.1101.b
+		custom_tooltip = flavor_hab.1101.tt
+
+		trigger = {
+			owns = location:innsbruck
+		}
+
+		set_variable = decided_on_permanent_capital
+		set_capital = location:innsbruck
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = flavor_hab.1101.c
+		custom_tooltip = flavor_hab.1101.tt
+
+		trigger = {
+			owns = location:graz
+		}
+
+		set_variable = decided_on_permanent_capital
+		set_capital = location:graz
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = flavor_hab.1101.d
+
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+}

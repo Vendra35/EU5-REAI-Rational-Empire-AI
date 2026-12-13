@@ -1,0 +1,89 @@
+﻿# REAI: child education (1.4.2) - the tests of reai_education_pulse
+# (in_game/common/on_action/REAI_on_actions.txt). Character scope unless said;
+# root is the country whose monthly pulse runs.
+#
+# What is measured (eu5-knowledge, 2026-11-14): each month a child has a 55%
+# chance that ONE ability rises, by talent x (1 + the education's rate) -
+# Balanced 1.5 on each ability, a specialised education 2.0 on its own and
+# 1.25 on the other two, Expensive Education 2.0 on all three (KB
+# characters.a-child-gains-one-ability-a-month-by-talent-times-one-plus-rate).
+
+# A child this month's pulse has something to do for: past infancy (the child
+# trait, and with it the talent, arrives at three - KB
+# characters.a-child-trait-arrives-at-age-three), on one of vanilla's free
+# educations, and either on Balanced and not yet fitted, or owed the
+# expensive one. is_alive first: vanilla writes it into its own character
+# iterators (character_interactions/d008_mutilations.txt:103-104).
+reai_education_candidate = {
+	is_alive = yes
+	is_adult = no
+	is_infant = no
+	reai_on_a_free_education = yes
+	OR = {
+		AND = {
+			has_child_education = balanced_education
+			NOT = { has_variable = reai_education_fitted }
+		}
+		reai_expensive_education_is_due = yes
+	}
+}
+
+# The four educations of vanilla that cost nothing to enter or leave
+# (child_educations/00_default.txt:3-44). REAI moves a child only from one of
+# these: the Expensive Education, the Orthodox one and any education a mod
+# adds are somebody's paid or deliberate choice. A child with NO education
+# selected (has_child_education_selected = no: about one minor in a hundred
+# of a played 1.4.7 run, most of them bastards) passes none of the four and
+# is left alone as well - whether the game lets such a child be educated at
+# all is unmeasured.
+reai_on_a_free_education = {
+	OR = {
+		has_child_education = balanced_education
+		has_child_education = administrative_education
+		has_child_education = diplomatic_education
+		has_child_education = military_education
+	}
+}
+
+# The Expensive Education, GIVEN once a child by an AI country to its child
+# ruler or its heir - free, by script: a small, deliberate cheat, as the
+# day-one privileges are (the author, 2026-11-15). Until then REAI paid
+# vanilla's 250 gold for it and asked for no loan and a month in the black,
+# and the tier reached six heirs of some seven hundred in a test run. A player
+# gets nothing here: under Everyone a player's children get the fitted
+# education only. A former heir keeps what was given.
+# Never a Gifted or a Prodigy child. Left alone, the game's own AI keeps such
+# an heir on Balanced; it re-educates Gifted and Prodigy children alone, and
+# it moved both Prodigy heirs REAI had put on this education to a specialised
+# one - UJJ's within four days, at the 5 government power of leaving it,
+# MAJ's within a year (the game test of 2026-11-15, eu5-knowledge
+# research/2026-11-15/reai-142-*). A reading of twelve cases says it does so
+# wherever the court could not have paid the 250 gold itself; a Gifted heir is
+# not measured. The keys are vanilla's (traits/05_child.txt:1, :13); has_trait
+# as scripted_triggers/00_clothing_triggers.txt:125.
+# And only a child whose trait has ARRIVED, so that the test above has
+# something to read. The trait comes on the first 1st of a month on or after
+# the third birthday, BEFORE that day's pulse: in the game test of this
+# change (2026-11-15) all eleven heirs whose trait arrived that day were
+# given the education that day, and no given child lacked a trait. So the
+# line costs no month; it is a guard, not a delay. (The fitted education does
+# come a month later: modifier:character_<adm|dip|mil>_child_education does
+# not hold a new trait's talent at that first pulse - none of 68 such
+# children was fitted on the day, all were a month on.) has_trait_category as
+# character_interactions/appoint_as_heir.txt:114, the category as
+# traits/05_child.txt:2.
+reai_expensive_education_is_due = {
+	root = {
+		is_ai = yes
+	}
+	NOT = { has_variable = reai_education_given }
+	OR = {
+		is_ruler_of = root
+		is_heir_of = root
+	}
+	has_trait_category = child
+	NOR = {
+		has_trait = child_gifted
+		has_trait = child_prodigy
+	}
+}

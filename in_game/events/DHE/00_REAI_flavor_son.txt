@@ -1,0 +1,86 @@
+﻿# REAI: vanilla capital events that left the AI to pick at random between
+# its historical capital and the alternatives. The option history took is
+# marked historical_option = yes; under the default Historical AI game rule
+# the AI takes it. Players still see every option.
+#
+# flavor_son.9: option a - Timbuktu is patronised as the centre of learning while Gao stays the capital, as under the Askias.
+#
+# How it overrides vanilla: this file declares vanilla's namespace and sorts
+# before vanilla's flavor_son.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
+# expect one 'Duplicated event ID' line per event). Everything below the
+# namespace is vanilla 1.3.11's events, unchanged except for the
+# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+namespace = flavor_son
+
+flavor_son.9 = {
+	hide_portraits = yes
+	type = country_event
+	title = flavor_son.9.title
+	desc = flavor_son.9.desc
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SON
+		from = 1510.1.1
+		to = 1560.1.1
+		monthly_chance = 5
+	}
+
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		location:timbuktu.owner = root
+		location:timbuktu = {
+			is_capital = no
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+
+		location:timbuktu = {
+			save_scope_as = target_location
+		}
+
+		capital = {
+			save_scope_as = target_location2
+		}
+
+		ruler_or_regent ?= {
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = flavor_son.9.a
+		historical_option = yes
+
+		scope:target_location = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_mild_bonus
+		}
+	}
+
+	option = {
+		name = flavor_son.9.b
+
+		scope:target_location2 = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_mild_bonus
+		}
+	}
+
+	option = {
+		name = flavor_son.9.c
+
+		set_capital = scope:target_location
+
+		scope:target_location = {
+			change_development = development_severe_bonus
+			change_prosperity = prosperity_severe_bonus
+		}
+	}
+}

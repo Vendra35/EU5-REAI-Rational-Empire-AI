@@ -1,0 +1,214 @@
+﻿# REAI: wars need a casus belli. Two hidden auto modifiers (hide_effects,
+# auto_modifiers/readme.txt:15), both switched by REAI's lobby rule
+# reai_no_cb_wars (main_menu/common/game_rules/reai_game_rules.txt):
+# - reai_no_casus_belli_wars: the engine's own hard stop,
+#   cannot_declare_no_cb_wars (vanilla gives it to the Jain religion,
+#   religions/dharmic.txt:61, and to Poland's rule_of_the_sejm reform,
+#   government_reforms/country_specific.txt:2959). Every country under
+#   'Everyone', AI countries only under 'AI Only' (the default since the
+#   silent patch of 2026-09-25; 'Everyone' was the default in 1.3.0).
+# - reai_ai_requires_casus_belli: ai_require_cb_for_war, the AI's own rule
+#   for planning wars (vanilla's low-aggression game rule stamps it,
+#   static_modifiers/difficulty.txt:126). The 1066 mod measured this shape
+#   stopping every AI war without a casus belli (KB
+#   wars.auto-modifier-ai-require-cb-stops-no-cb-wars). AI countries, unless
+#   the rule is 'Off'.
+# An auto modifier holds in every age, also under a mod that replaces or adds
+# ages, where an injection into each vanilla age would miss the new one.
+reai_no_casus_belli_wars = {
+	potential_trigger = {
+		OR = {
+			has_game_rule = reai_no_cb_wars_everyone
+			AND = {
+				has_game_rule = reai_no_cb_wars_ai
+				is_ai = yes
+			}
+		}
+	}
+	hide_effects = yes
+
+	cannot_declare_no_cb_wars = yes
+}
+
+reai_ai_requires_casus_belli = {
+	potential_trigger = {
+		is_ai = yes
+		NOT = { has_game_rule = reai_no_cb_wars_off }
+	}
+	hide_effects = yes
+
+	ai_require_cb_for_war = yes
+}
+
+# REAI: levies of the age. A levy is a fixed share of its pops in every age
+# (levy_generic_infantry_size 0.02 and levy_generic_noble_cavalry_size 0.1,
+# main_menu/common/script_values/default_values.txt:1175-1176), so levies
+# grow with the population and a 1600s France fields 400,000 of them; vanilla
+# cuts only NAVY levies by age (global_navy_levy_size_modifier,
+# age/00_default.txt:70). Three visible auto modifiers switched by the lobby
+# rule reai_levies_of_the_age (main_menu/common/game_rules/
+# reai_game_rules.txt): land levies -15% (Mild) or -25% (Strong) per age
+# from the Age of Discovery, three steps to Absolutism (-45 / -75), or the
+# Historical curve from the Renaissance (-10, -25, -40, -60, and -45 in the
+# Age of Revolutions, where conscription brings the levy back). The steps
+# are the script values of in_game/common/script_values/REAI_levy_values.txt.
+# Everyone, tribes and hordes excepted (uses_government_power =
+# tribal_cohesion and horde_unity, vanilla's own markers:
+# auto_modifiers/country.txt:647 and :622; government_types/00_default.txt
+# gives hordes horde_unity at :100 and tribes tribal_cohesion at :128).
+# MEASURED 2026-09-26 (a 1450 save, rule Mild): 'Levies of the Age -15.00%'
+# in a location's levy tooltip beside the estate and law modifiers
+# (additive: 6,602 x 1.32), the Mamluk ledger levy 95,164 -> 80,998; an
+# auto modifier shows in the tooltip of the stat it touches, not in the
+# country's modifier list. The first run had exempted tribes only. The
+# modifier tag: modifiers.log:879 (Country). Hidden where the step is 0.
+# Loc: AUTO_MODIFIER_NAME_ and _DESC_ pairs in REA_l_english.yml.
+reai_levies_of_the_age_mild = {
+	potential_trigger = {
+		has_game_rule = reai_levies_of_the_age_mild
+		NOT = { uses_government_power = tribal_cohesion }
+		NOT = { uses_government_power = horde_unity }
+		NOT = { current_age = age_1_traditions }
+		NOT = { current_age = age_2_renaissance }
+	}
+	scales_with = {
+		value = reai_levy_age_step
+	}
+
+	global_army_levy_size_modifier = -0.15
+}
+
+reai_levies_of_the_age_strong = {
+	potential_trigger = {
+		has_game_rule = reai_levies_of_the_age_strong
+		NOT = { uses_government_power = tribal_cohesion }
+		NOT = { uses_government_power = horde_unity }
+		NOT = { current_age = age_1_traditions }
+		NOT = { current_age = age_2_renaissance }
+	}
+	scales_with = {
+		value = reai_levy_age_step
+	}
+
+	global_army_levy_size_modifier = -0.25
+}
+
+reai_levies_of_the_age_historical = {
+	potential_trigger = {
+		has_game_rule = reai_levies_of_the_age_historical
+		NOT = { uses_government_power = tribal_cohesion }
+		NOT = { uses_government_power = horde_unity }
+		NOT = { current_age = age_1_traditions }
+	}
+	scales_with = {
+		value = reai_levy_age_historical
+	}
+
+	global_army_levy_size_modifier = -0.01
+}
+
+# REAI: the fort limit (1.3.2), switched by the lobby rule reai_fort_limit
+# (main_menu/common/game_rules/reai_game_rules.txt). Vanilla's limit is 1
+# for everyone (auto_modifiers/country.txt:69), one per 10 owned locations
+# (num_locations_impact, :321-328: scales_with num_locations divide 10,
+# fort_limit 1), plus ranks and cities (country_ranks, location_ranks) and
+# the fort_limit_modifier advances. These two take back a quarter (/ 40) or
+# half (/ 20) of the land share only, in vanilla's own form: a percentage on
+# the whole limit would halve a one-location country's single fort to 0.5,
+# put it 100% over and cost it all its Fort Defense (over_fort_limit,
+# :1476-1489). Everyone, AI and players. Visible, as the levies' are: an auto
+# modifier shows in the tooltip of the stat it touches.
+# Loc: AUTO_MODIFIER_NAME_ and _DESC_ pairs in REA_l_english.yml.
+reai_fort_limit_fewer = {
+	potential_trigger = {
+		has_game_rule = reai_fort_limit_fewer
+	}
+	scales_with = {
+		value = num_locations
+		divide = 40
+	}
+
+	fort_limit = -1
+}
+
+reai_fort_limit_few = {
+	potential_trigger = {
+		has_game_rule = reai_fort_limit_few
+	}
+	scales_with = {
+		value = num_locations
+		divide = 20
+	}
+
+	fort_limit = -1
+}
+
+# REAI: AI manpower (1.4.4), switched by the lobby rule reai_ai_manpower
+# (main_menu/common/game_rules/reai_game_rules.txt; Off by default). REAI's
+# one opt-in resource bonus, for a player who wants a harder game (the author,
+# 2026-11-24): AI countries get +25% or +50% of global_manpower_modifier
+# (modifiers.log:568, Country; 'how much manpower a country will get monthly',
+# modifier_types_l_english.yml:969; vanilla's own largest is 0.5,
+# advances/0_age_of_revolutions.txt:255, and vanilla carries it in auto
+# modifiers, auto_modifiers/country.txt:1187). The percentage ADDS to the
+# country's own: under +50% a country at -10% gains 1.40 / 0.90 (measured, run T1).
+# Until 2026-11-24 the two modifiers also carried manpower_importance_modifier
+# (+0.1 and +0.2; 'how much the AI country values manpower'). It left on the
+# author's word: T2, T1's twin without it, showed no effect of it beyond the
+# drift of two loads (KB research/2026-11-24/reai-t2-importance-measured-opus.md).
+# AI countries only, a human player's AI subjects among them (is_ai is true
+# for them). The scope, under the two _near options: the capital in Europe (a continent,
+# map_data/definitions.txt:1) or in the Middle East, North Africa or Central
+# Asia (sub-continents, :2052, :5335, :1944); under _world every AI country.
+# The guarded capital link in an auto modifier's potential is vanilla's
+# (auto_modifiers/byzantium.txt:402-409) - the potential runs for landless
+# countries too - and the one-line tests in an OR are vanilla's shape
+# (advances/0_age_of_traditions.txt:247-252, :310). has_game_rule stands
+# first, so under Off the test ends there.
+# A percentage of nothing is nothing: a country whose pops give levies and no
+# manpower income - the steppe hordes - gains nothing (accepted by the author).
+# MEASURED 2026-11-24 (T1, one load of a 1502 save beside the live game, 25
+# years, the rule at +50% near): in-scope gross manpower income a median 1.46
+# of the control's, the regulars of the in-scope countries at the upkeep line
+# 1.49x by 1527, no deletion wave (KB research/2026-11-24/
+# reai-t1-rule-50-near-measured-opus.md). Visible, as the levies' are.
+# Loc: AUTO_MODIFIER_NAME_ and _DESC_ pairs in REA_l_english.yml.
+reai_ai_manpower_25 = {
+	potential_trigger = {
+		OR = {
+			has_game_rule = reai_ai_manpower_25_world
+			AND = {
+				has_game_rule = reai_ai_manpower_25_near
+				OR = {
+					capital ?= { continent = continent:europe }
+					capital ?= { sub_continent = sub_continent:middle_east }
+					capital ?= { sub_continent = sub_continent:north_africa }
+					capital ?= { sub_continent = sub_continent:central_asia }
+				}
+			}
+		}
+		is_ai = yes
+	}
+
+	global_manpower_modifier = 0.25
+}
+
+reai_ai_manpower_50 = {
+	potential_trigger = {
+		OR = {
+			has_game_rule = reai_ai_manpower_50_world
+			AND = {
+				has_game_rule = reai_ai_manpower_50_near
+				OR = {
+					capital ?= { continent = continent:europe }
+					capital ?= { sub_continent = sub_continent:middle_east }
+					capital ?= { sub_continent = sub_continent:north_africa }
+					capital ?= { sub_continent = sub_continent:central_asia }
+				}
+			}
+		}
+		is_ai = yes
+	}
+
+	global_manpower_modifier = 0.5
+}

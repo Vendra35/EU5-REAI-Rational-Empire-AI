@@ -1,0 +1,49 @@
+﻿namespace = reai_better_ai_crown_power_man
+reai_better_ai_crown_power_man.1 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	fire_only_once = yes
+	immediate = {
+		every_country = {
+			limit = {
+				is_ai = yes
+			}
+			trigger_event_silently = {
+				id = reai_better_ai_crown_power_man.2
+				days = 1
+			}
+		}
+	}
+}
+
+reai_better_ai_crown_power_man.2 = {
+	type = country_event
+	title = empty_text
+	desc = empty_text
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				is_ai = yes
+				# autocracy is government = monarchy; is_allowed_for does not read the
+				# field (KB scope.is-allowed-for-skips-a-reforms-age-and-government)
+				government_type = government_type:monarchy
+				government_reform:autocracy = {
+					is_allowed_for = root
+				}
+				government_reform:autocracy = {
+					is_implementable_in = root
+				}
+				NOT = {
+					has_reform = government_reform:autocracy
+				}
+				num_open_reform_slots >= 1
+			}
+			add_reform = government_reform:autocracy
+		}
+		else = {
+		}
+	}
+}

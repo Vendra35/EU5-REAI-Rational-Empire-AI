@@ -1,0 +1,17 @@
+﻿# REAI: the papal claim's war goal (cb_reai_papal_claim). Vanilla's
+# parliament_conquer_province (wargoals/00_default.txt:57-67) has conquer_cost
+# 1.25, antagonism 1.25 and ticking_war_score 0.5; the Pope's blessing makes
+# the war cost less antagonism, and holding the goal counts for more.
+# The numbers are Dynamic Early Conquests' papal claim.
+reai_papal_claim = {
+	type = take_province
+
+	attacker = {
+		conquer_cost = 1.25
+		subjugate_cost = 1.25
+		antagonism = 0.75
+	}
+	defender = {
+	}
+	ticking_war_score = 2
+}

@@ -1,0 +1,35 @@
+﻿# REAI: the papal claim's casus belli, granted only by the action
+# reai_request_papal_claim (generic_actions/REAI_papal_claim.txt). Shaped on
+# vanilla's cb_parliament_conquer_province (casus_belli/parliament_conquest.txt:5-35):
+# visible only once held, so it cannot be fabricated by hand.
+cb_reai_papal_claim = {
+	create_visible = {
+		has_casus_belli_of_type_on = {
+			target = scope:target
+			type = casus_belli:cb_reai_papal_claim
+		}
+	}
+	create_enabled = {
+		scope:target = {
+			any_owned_location = {
+				is_core_of = root
+			}
+		}
+	}
+	declare_enabled = {
+		scope:target_province ?= {
+			any_location_in_province = {
+				owner = scope:target
+			}
+		}
+	}
+
+	#scopes are actor/recipient for countries, while root = province checked.
+	province = {
+		any_location_in_province = {
+			is_core_of = scope:actor
+		}
+	}
+
+	war_goal_type = reai_papal_claim
+}
