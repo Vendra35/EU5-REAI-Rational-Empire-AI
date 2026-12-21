@@ -116,11 +116,11 @@ NAI = {
 	AI_CONQUER_TREATY_DESIRE_FROM_WORTH_MULT = 0.8
 	AI_CONQUER_TREATY_DESIRE_NOT_WARGOAL_MULT = 0.75
 	AI_MAXIMUM_ARMY_VS_NAVY_BUDGET_ALLOCATION = 0.85	# maximum allocation budget for land vs navy based on society value
-	# 2026-09-27: a landing point is scored with a bonus for a port (5.0) and a penalty
-	# per unit of enemy combat strength there; at vanilla's 0.001 the penalty is nothing
-	# beside the port bonus, so the AI lands a few thousand men next to an enemy army
-	# and loses them. Ten times the penalty; how much is enough is to be measured.
-	AI_NAVAL_INVASION_THREAT_WEIGHT = 0.01	# vanilla 0.001
+	# 2026-12-22: back to vanilla (0.001). REAI set ten times the penalty for enemy combat
+	# strength at a landing point from 2026-09-27 on, never measured; no benefit was shown,
+	# and a player's test at 0.01-0.02 saw transports wait off the coast. The unit of that
+	# strength (men or thousands) is written nowhere.
+	# AI_NAVAL_INVASION_THREAT_WEIGHT = 0.01
 	# ------- Which units the AI unlocks and fields -------
 	# These matter more since AAMO 1.2.1: it asks the engine for the BEST unit
 	# of a category, so a country's unique regiments are actually recruited

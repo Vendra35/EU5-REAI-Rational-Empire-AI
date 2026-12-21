@@ -8,8 +8,8 @@
 # How it overrides vanilla: this file declares vanilla's namespace and sorts
 # before vanilla's flavor_tim.txt (measured with 00_REAI_flavor_HAB.txt, 2026-09-19;
 # expect one 'Duplicated event ID' line per event). Everything below the
-# namespace is vanilla 1.3.11's events, unchanged except for the
-# historical_option lines. tools/check_vanilla.py reports a patch to any of them.
+# namespace is vanilla 1.4.10's event (re-merged on the 1.4.10 patch day), unchanged
+# except for the historical_option line. tools/check_vanilla.py reports a patch to it.
 namespace = flavor_tim
 
 flavor_tim.14 = {
@@ -34,7 +34,10 @@ flavor_tim.14 = {
 			is_capital = no
 		}
 		government_type = government_type:monarchy
-		ruler != character:chg_timur_lame_borjigin
+		has_ruler = yes
+		ruler ?= {
+			NOT = { this = character:chg_timur_lame_borjigin }
+		}
 	}
 
 	illustration_tags = {
