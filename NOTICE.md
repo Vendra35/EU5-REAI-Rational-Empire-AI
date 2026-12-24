@@ -16,6 +16,12 @@ comparing every line against the installed game, version 1.4):
 - `in_game/common/generic_actions/REAI_papal_claim.txt`
 - `in_game/common/casus_belli/REAI_papal_claim.txt`
 - `in_game/events/DHE/00_REAI_flavor_*.txt` (the game's own historical events, each with REAI's change)
+- `in_game/common/hegemons/*.txt` (the game's five hegemonies, and REAI's twenty regional ones written from their bodies)
+- `in_game/common/casus_belli/hegemon.txt`
+- `in_game/gui/diplomacy_lateralview.gui` (the game's diplomacy panel, with its hegemony rows changed)
+- `in_game/common/script_values/REAI_hegemony_values.txt`
+- `in_game/common/scripted_triggers/REAI_hegemony_triggers.txt`
+- `main_menu/gfx/interface/hegemony/reai_*.dds` (the game's five hegemony icons under the names of the regional titles)
 
 Other files hold some lines of the game's own as well. Whatever in any file comes
 from the game is Paradox Interactive's, whether or not the file is listed above.

@@ -122,10 +122,8 @@ NAI = {
 	# strength (men or thousands) is written nowhere.
 	# AI_NAVAL_INVASION_THREAT_WEIGHT = 0.01
 	# ------- Which units the AI unlocks and fields -------
-	# These matter more since AAMO 1.2.1: it asks the engine for the BEST unit
-	# of a category, so a country's unique regiments are actually recruited
-	# once their advance is in - which makes unlocking them worth more than
-	# vanilla assumes.
+	# A country's unique regiments are recruited only once their advance is in,
+	# so unlocking them is worth more to the AI than vanilla assumes.
 	AI_UNLOCK_SPECIAL_UNIT_FACTOR = 5	# vanilla 3 - score multiplier for AI to unlock techs that give special units
 	AI_UNLOCK_UNIT_QUALITY_SCORE = 0.15	# vanilla 0.1 (1.4 rescaled it from 100, ours was 150) - extra score based on quality difference between a current unit and its potential upgrade
 	AI_UNIT_CATEGORY_WEIGHT_FROM_POWER = 15	# vanilla 10 - how much power modifiers to unit categories influence AI army composition, so a country fields what its advances and government make it good at
@@ -191,6 +189,7 @@ NDiplomacy = {
 	WAR_ENTHUSIASM_TIME_LATE_FACTOR = 0.02
 	WAR_ENTHUSIASM_ATTACKING_SIEGE = 0.4
 	WAR_ENTHUSIASM_DEFENDING_SIEGE = -0.6
+	HEGEMONY_ACTIVE_UNTIL_REPLACED = no	# vanilla yes   - a title whose holder no longer qualifies ends after the grace year instead of standing until somebody replaces him: the regional hegemonies end with the Age of Absolutism, when nobody can follow (tools/gen_hegemons.py)
 }
 
 NCombat = {

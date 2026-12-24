@@ -2,7 +2,7 @@
 
 The vanilla AI builds in provinces it barely controls, keeps reforms it outgrew an age ago, fights with peasant levies and grabs land wherever it can reach. REAI (Rational Empire AI) makes it play more like a careful player.
 
-No free money, manpower or population (unless you turn on the AI Manpower rule): REAI changes how the AI decides - over a hundred settings and a few scripts.
+No free money, manpower or population (unless you turn on one of the two rules made for a harder game): REAI changes how the AI decides - over a hundred settings and a few scripts.
 
 - **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3721031562
 - The full guide (Steam): https://steamcommunity.com/sharedfiles/filedetails/?id=3804764527
@@ -10,7 +10,7 @@ No free money, manpower or population (unless you turn on the AI Manpower rule):
 
 ## What this repository is
 
-The mod's files as released on the Steam Workshop: version 1.4.4, for game version 1.4.*.
+The mod's files as released on the Steam Workshop: version 1.5.0, for game version 1.4.*.
 It is updated with each Workshop release. Development happens in a separate private repository:
 comments in the files sometimes point to its notes and tools (`docs/`, `tools/`, research reports),
 which are not published. Bug reports and suggestions are welcome here as GitHub issues, or in the

@@ -1,0 +1,124 @@
+﻿# REAI: the steps of the rule reai_growing_challenge (main_menu/common/game_rules/reai_game_rules.txt),
+# read by the auto modifiers reai_challenge_* (REAI_auto_modifiers.txt).
+# One step an age from the Age of Discovery, four by the Age of Revolutions;
+# nothing in the first two ages, in any scope: those wars are fought with
+# levies, which no manpower bonus reaches.
+reai_challenge_age_step = {
+	value = 0
+	if = {
+		limit = { current_age_or_later = { age = age_3_discovery } }
+		add = 1
+	}
+	if = {
+		limit = { current_age_or_later = { age = age_4_reformation } }
+		add = 1
+	}
+	if = {
+		limit = { current_age_or_later = { age = age_5_absolutism } }
+		add = 1
+	}
+	if = {
+		limit = { current_age_or_later = { age = age_6_revolutions } }
+		add = 1
+	}
+}
+
+# Historical Powers: a step for each age a country is listed for, kept in the
+# ages after it, so that a power whose great days are over does not lose its
+# army on one day. By tag and age only: no land and no target is named. Both
+# tags of a pair stand (Castile and Spain, Muscovy and Russia): a formed
+# country keeps its old tag in has_or_had_tag. MNG: the Ming; CHI: whoever
+# holds China, the Yuan at the start among them (setup/1337/10_countries.txt);
+# BRA and PRU, HOL and NED can be two countries at once: each has the step;
+# MCH: the Manchu, whom an event names Qing (events/DHE/flavor_MCH.txt:990);
+# IRA: Persia (PER is Perigord, SFA Sofala). A country a list names may never rise
+# in a game (the Mughals and Prussia in none of four observer games).
+reai_challenge_history_step = {
+	value = 0
+	if = {
+		limit = {
+			current_age_or_later = { age = age_3_discovery }
+			OR = {
+				has_or_had_tag = TUR
+				has_or_had_tag = CAS
+				has_or_had_tag = SPA
+				has_or_had_tag = POR
+				has_or_had_tag = FRA
+				has_or_had_tag = MOS
+				has_or_had_tag = RUS
+				has_or_had_tag = MNG
+				has_or_had_tag = CHI
+				has_or_had_tag = HAB
+				has_or_had_tag = POL
+				has_or_had_tag = PLC
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			current_age_or_later = { age = age_4_reformation }
+			OR = {
+				has_or_had_tag = TUR
+				has_or_had_tag = CAS
+				has_or_had_tag = SPA
+				has_or_had_tag = POR
+				has_or_had_tag = FRA
+				has_or_had_tag = MOS
+				has_or_had_tag = RUS
+				has_or_had_tag = MNG
+				has_or_had_tag = CHI
+				has_or_had_tag = HAB
+				has_or_had_tag = POL
+				has_or_had_tag = PLC
+				has_or_had_tag = ENG
+				has_or_had_tag = GBR
+				has_or_had_tag = MUG
+				has_or_had_tag = IRA
+				has_or_had_tag = NED
+				has_or_had_tag = HOL
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			current_age_or_later = { age = age_5_absolutism }
+			OR = {
+				has_or_had_tag = TUR
+				has_or_had_tag = FRA
+				has_or_had_tag = ENG
+				has_or_had_tag = GBR
+				has_or_had_tag = NED
+				has_or_had_tag = HOL
+				has_or_had_tag = HAB
+				has_or_had_tag = SWE
+				has_or_had_tag = MOS
+				has_or_had_tag = RUS
+				has_or_had_tag = BRA
+				has_or_had_tag = PRU
+				has_or_had_tag = MUG
+				has_or_had_tag = IRA
+				has_or_had_tag = MCH
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			current_age_or_later = { age = age_6_revolutions }
+			OR = {
+				has_or_had_tag = ENG
+				has_or_had_tag = GBR
+				has_or_had_tag = FRA
+				has_or_had_tag = MOS
+				has_or_had_tag = RUS
+				has_or_had_tag = BRA
+				has_or_had_tag = PRU
+				has_or_had_tag = HAB
+				has_or_had_tag = MCH
+			}
+		}
+		add = 1
+	}
+}

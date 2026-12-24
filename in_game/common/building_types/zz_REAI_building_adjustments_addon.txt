@@ -991,8 +991,8 @@ TRY_INJECT:market_warehouse = {
 # before) and the capital's admiralty (0.2, capital_buildings.txt). The wharf
 # and the port authority above are trade buildings (0.001 and no sailors).
 # An AI England of 1450 held 1,650 sailors at most - four cogs' crews a
-# year - so the ships REAI has the naval powers research and AAMO lay down
-# need the pools these build. AAMO builds the dock line for the 23 naval
+# year - so the ships REAI has the naval powers research and the AI
+# builds need the pools these build. AAMO builds the dock line for the 23 naval
 # powers itself; this flag is for every AI.
 
 TRY_INJECT:dock = {

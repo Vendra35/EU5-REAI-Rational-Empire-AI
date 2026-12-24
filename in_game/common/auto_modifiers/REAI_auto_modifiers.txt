@@ -212,3 +212,106 @@ reai_ai_manpower_50 = {
 
 	global_manpower_modifier = 0.5
 }
+
+# REAI: AI strength that grows with the ages (rule reai_growing_challenge, Off by
+# default; the author, 2026-12-23). scales_with multiplies every line of a block
+# (vanilla scales two at once, auto_modifiers/country.txt:436-440); a country
+# without a step is kept out by the potential. The numbers are per step, four
+# steps at most, so above +50% manpower nothing is measured:
+# - manpower +10% / +20%: the one measured point is +50%, which made 1.37 to 1.40
+#   times the regulars in five years (KB ai.a-manpower-income-bonus-becomes-
+#   regulars-within-five-years-under-reai);
+# - tax +5% in both: it pays the bigger army; the AI hoards gold already;
+# - experience +0.2 / +0.4 a month, of 100: the AI never drills (unit_abilities/
+#   drill_army.txt:45). MEASURED 2026-12-24 (one step, at 0.5 then,
+#   three months): exactly +0.5 a month to regulars, ships, levies and hired mercenaries alike;
+#   a regular loses 3% a month (4% without military_traditions), so four
+#   steps rest near 27 and 53, a quarter less damage taken at Strong; 0.25 and 0.5
+#   would have rested at 33 and 67 (the author, 2026-12-24; KB research/2026-12-24/reai-joint-test-h2-measured-fable.md).
+# AI countries only, and never the subject of a human's: the direct overlord is
+# asked too, for a player who is himself an AI's subject (KB
+# subjects.an-offer-to-the-top-overlord-skips-a-player-under-an-ai).
+# Great Powers: a country keeps the steps for ten years after losing the rank
+# (the variable of reai_challenge_pulse), or one lost area would take half its
+# manpower income in a day.
+reai_challenge_moderate = {
+	potential_trigger = {
+		OR = {
+			has_game_rule = reai_growing_challenge_moderate_all
+			AND = {
+				has_game_rule = reai_growing_challenge_moderate_great
+				has_variable = reai_challenge_power
+			}
+		}
+		is_ai = yes
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { overlord ?= { is_human = yes } }
+		NOT = { top_overlord ?= { is_human = yes } }
+	}
+	scales_with = {
+		value = reai_challenge_age_step
+	}
+
+	global_manpower_modifier = 0.1
+	tax_income_efficiency = 0.05
+	monthly_experience_gain = 0.2
+}
+
+reai_challenge_moderate_historical = {
+	potential_trigger = {
+		has_game_rule = reai_growing_challenge_moderate_historical
+		is_ai = yes
+		reai_challenge_history_step > 0
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { overlord ?= { is_human = yes } }
+		NOT = { top_overlord ?= { is_human = yes } }
+	}
+	scales_with = {
+		value = reai_challenge_history_step
+	}
+
+	global_manpower_modifier = 0.1
+	tax_income_efficiency = 0.05
+	monthly_experience_gain = 0.2
+}
+
+reai_challenge_strong = {
+	potential_trigger = {
+		OR = {
+			has_game_rule = reai_growing_challenge_strong_all
+			AND = {
+				has_game_rule = reai_growing_challenge_strong_great
+				has_variable = reai_challenge_power
+			}
+		}
+		is_ai = yes
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { overlord ?= { is_human = yes } }
+		NOT = { top_overlord ?= { is_human = yes } }
+	}
+	scales_with = {
+		value = reai_challenge_age_step
+	}
+
+	global_manpower_modifier = 0.2
+	tax_income_efficiency = 0.05
+	monthly_experience_gain = 0.4
+}
+
+reai_challenge_strong_historical = {
+	potential_trigger = {
+		has_game_rule = reai_growing_challenge_strong_historical
+		is_ai = yes
+		reai_challenge_history_step > 0
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { overlord ?= { is_human = yes } }
+		NOT = { top_overlord ?= { is_human = yes } }
+	}
+	scales_with = {
+		value = reai_challenge_history_step
+	}
+
+	global_manpower_modifier = 0.2
+	tax_income_efficiency = 0.05
+	monthly_experience_gain = 0.4
+}

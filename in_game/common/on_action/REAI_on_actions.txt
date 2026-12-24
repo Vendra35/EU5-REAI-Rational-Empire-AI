@@ -10,13 +10,14 @@
 # (in_game/common/scripted_effects/REAI_seats.txt), under the lobby rule
 # reai_historical_seats: AI Only (the default), Everyone or Off. The cheapest
 # tests first: the rule, is_ai, then the tag list. monthly_country_pulse joins
-# vanilla's own list (on_action/country_monthly.txt:2), as AAMO's does; a
+# vanilla's own list (on_action/country_monthly.txt:2); a
 # trigger and an effect in one on_action, as PD's chambers pulse.
 monthly_country_pulse = {
 	on_actions = {
 		reai_seats_pulse
 		reai_education_pulse
 		reai_setup_check
+		reai_challenge_pulse
 	}
 }
 
@@ -56,6 +57,28 @@ reai_education_pulse = {
 				reai_education_candidate = yes
 			}
 			reai_educate_child = yes
+		}
+	}
+}
+
+# REAI: AI strength that grows with the ages, scope Great Powers (rule
+# reai_growing_challenge). Each month an AI great power renews a variable that
+# runs ten years; the auto modifiers reai_challenge_moderate and _strong read
+# it, so the steps outlast the rank by that long. A variable set again starts
+# its count anew (KB scope.a-timed-variable-set-again-restarts-its-count).
+reai_challenge_pulse = {
+	trigger = {
+		OR = {
+			has_game_rule = reai_growing_challenge_moderate_great
+			has_game_rule = reai_growing_challenge_strong_great
+		}
+		is_ai = yes
+		is_great_power = yes
+	}
+	effect = {
+		set_variable = {
+			name = reai_challenge_power
+			years = 10
 		}
 	}
 }

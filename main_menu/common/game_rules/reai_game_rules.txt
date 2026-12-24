@@ -185,3 +185,59 @@ reai_ai_manpower = {
 		flag = general_rule
 	}
 }
+
+# REAI: the regional hegemonies (tools/gen_hegemons.py; in_game/common/hegemons/).
+# On (the author, 2026-12-23): from the Age of Discovery to the Age of Absolutism
+# each region of the Old World has its own five hegemons, by the capital, and the
+# world's five come after. Off is vanilla's. The second flag is what the
+# diplomacy panel reads (HasGameRuleFlag; vanilla: in_game/gui/pops_overview.gui:52).
+reai_regional_hegemonies = {
+	default = reai_regional_hegemonies_on
+
+	reai_regional_hegemonies_on = {
+		flag = general_rule
+		flag = reai_regional_hegemonies
+	}
+
+	reai_regional_hegemonies_off = {
+		flag = general_rule
+	}
+}
+
+# REAI: AI strength that grows with the ages (the author, 2026-12-23). Read by
+# reai_challenge_* (in_game/common/auto_modifiers/REAI_auto_modifiers.txt) and
+# reai_challenge_pulse (on_action/REAI_on_actions.txt). Off by default, as every
+# bonus of REAI's. Vanilla's AI difficulty is one flat modifier from the first
+# day to the last (static_modifiers/difficulty.txt:100); here nothing before the
+# Age of Discovery, then a step an age. It adds to reai_ai_manpower.
+reai_growing_challenge = {
+	default = reai_growing_challenge_off
+
+	reai_growing_challenge_off = {
+		flag = general_rule
+	}
+
+	reai_growing_challenge_moderate_great = {
+		flag = general_rule
+	}
+
+	reai_growing_challenge_strong_great = {
+		flag = general_rule
+	}
+
+	reai_growing_challenge_moderate_historical = {
+		flag = general_rule
+	}
+
+	reai_growing_challenge_strong_historical = {
+		flag = general_rule
+	}
+
+	reai_growing_challenge_moderate_all = {
+		flag = general_rule
+	}
+
+	reai_growing_challenge_strong_all = {
+		flag = general_rule
+	}
+}
